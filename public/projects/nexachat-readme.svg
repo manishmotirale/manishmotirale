@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" fill="none">
+  <defs>
+    <linearGradient id="winBg" x1="0" y1="0" x2="1100" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A0C18"/>
+      <stop offset="100%" stop-color="#101224"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="50%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <clipPath id="winClip">
+      <rect x="2" y="2" width="1096" height="516" rx="18"/>
+    </clipPath>
+    <clipPath id="streamClip">
+      <rect x="0" y="0" width="0" height="72">
+        <animate attributeName="width" values="0;680;680;0" keyTimes="0;0.55;0.92;1" dur="7s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#winClip)">
+    <rect width="1100" height="520" fill="url(#winBg)"/>
+
+    <!-- Browser Window Top Chrome -->
+    <rect width="1100" height="36" fill="#0F1326"/>
+    <line x1="0" y1="36" x2="1100" y2="36" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <circle cx="22" cy="18" r="5.5" fill="#EF4444" fill-opacity="0.85"/>
+    <circle cx="40" cy="18" r="5.5" fill="#F59E0B" fill-opacity="0.85"/>
+    <circle cx="58" cy="18" r="5.5" fill="#10B981" fill-opacity="0.85"/>
+    <rect x="370" y="8" width="360" height="20" rx="6" fill="#181D38" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="550" y="21.5" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="10.5">nexachat.app/chat/clx9f2a8k001...</text>
+
+    <!-- LEFT SIDEBAR -->
+    <rect x="0" y="36" width="248" height="484" fill="#0D1020"/>
+    <line x1="248" y1="36" x2="248" y2="520" stroke="#FFFFFF" stroke-opacity="0.09"/>
+
+    <!-- Sidebar Header -->
+    <rect x="16" y="50" width="24" height="24" rx="7" fill="url(#accent)"/>
+    <text x="28" y="66.5" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="900">N</text>
+    <text x="48" y="66.5" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800">NexaChat</text>
+
+    <!-- New Chat Button -->
+    <rect x="16" y="88" width="216" height="32" rx="9" fill="#6366F1"/>
+    <text x="124" y="108" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700">+  New Chat</text>
+
+    <!-- Search Input -->
+    <rect x="16" y="130" width="216" height="30" rx="8" fill="#161B33" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="30" y="149" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="11">Search chats &amp; messages...</text>
+
+    <!-- Date Grouped Chat List -->
+    <g font-family="'Segoe UI', sans-serif">
+      <text x="20" y="182" fill="#64748B" font-size="9.5" font-weight="700" letter-spacing="1.2">TODAY</text>
+      <rect x="12" y="190" width="224" height="32" rx="8" fill="#6366F1" fill-opacity="0.18" stroke="#6366F1" stroke-opacity="0.35"/>
+      <text x="24" y="210" fill="#A5B4FC" font-size="11.5" font-weight="600">Debug Next.js 16 Auth Flow</text>
+
+      <text x="24" y="242" fill="#CBD5E1" font-size="11.5">Analyze Architecture Diagram</text>
+
+      <text x="20" y="274" fill="#64748B" font-size="9.5" font-weight="700" letter-spacing="1.2">YESTERDAY</text>
+      <text x="24" y="298" fill="#94A3B8" font-size="11.5">Prisma 7 PostgreSQL Pool</text>
+      <text x="24" y="324" fill="#94A3B8" font-size="11.5">Summarize research.pdf</text>
+
+      <text x="20" y="356" fill="#64748B" font-size="9.5" font-weight="700" letter-spacing="1.2">LAST 7 DAYS</text>
+      <text x="24" y="380" fill="#94A3B8" font-size="11.5">TypeScript Generic Helpers</text>
+      <text x="24" y="406" fill="#94A3B8" font-size="11.5">System Design Interview Prep</text>
+    </g>
+
+    <!-- Sidebar User Footer -->
+    <line x1="0" y1="464" x2="248" y2="464" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <circle cx="32" cy="492" r="14" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.3"/>
+    <text x="32" y="496" text-anchor="middle" fill="#C7D2FE" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700">MM</text>
+    <text x="54" y="489" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Manish Motirale</text>
+    <text x="54" y="503" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="10">GitHub Authenticated</text>
+
+    <!-- MAIN WORKSPACE HEADER -->
+    <rect x="248" y="36" width="852" height="48" fill="#0B0E1D"/>
+    <line x1="248" y1="84" x2="1100" y2="84" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <rect x="268" y="48" width="24" height="24" rx="7" fill="#6366F1" fill-opacity="0.16" stroke="#6366F1" stroke-opacity="0.4"/>
+    <text x="280" y="64" text-anchor="middle" fill="#818CF8" font-size="12">✦</text>
+    <text x="302" y="64.5" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="700">Debug Next.js 16 Auth Flow</text>
+
+    <!-- Export + Theme Toggle buttons -->
+    <rect x="944" y="46" width="84" height="28" rx="9" fill="#14182F" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="986" y="64" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600">↓ Export</text>
+    <rect x="1038" y="46" width="34" height="28" rx="9" fill="#14182F" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="1055" y="64" text-anchor="middle" fill="#818CF8" font-size="13">☾</text>
+
+    <!-- CHAT MESSAGES AREA -->
+    <!-- User Message Bubble + Image Attachment -->
+    <g transform="translate(550 104)">
+      <rect x="260" y="0" width="218" height="32" rx="10" fill="#161C38" stroke="#38BDF8" stroke-opacity="0.4"/>
+      <rect x="268" y="6" width="20" height="20" rx="5" fill="#0284C7" fill-opacity="0.45"/>
+      <text x="296" y="20" fill="#E0F2FE" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">auth-flow-diagram.png · 420 KB</text>
+
+      <rect x="92" y="40" width="386" height="42" rx="14" fill="#6366F1" fill-opacity="0.22" stroke="#6366F1" stroke-opacity="0.4"/>
+      <text x="110" y="65" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="12.5">Review this auth diagram &amp; show the Better Auth route guard.</text>
+    </g>
+
+    <!-- Assistant Response -->
+    <g transform="translate(306 204)">
+      <!-- Assistant Avatar + Model Pill -->
+      <rect width="24" height="24" rx="7" fill="url(#accent)"/>
+      <text x="12" y="16.5" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="900">N</text>
+      <text x="34" y="16" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700">NexaChat</text>
+      <rect x="104" y="2" width="154" height="20" rx="6" fill="#1A1F3C" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <text x="181" y="15.5" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="10">nemotron-3.5-super-vl</text>
+
+      <!-- Collapsible Reasoning Card -->
+      <g transform="translate(34 34)">
+        <rect width="680" height="34" rx="10" fill="#14182D" stroke="#818CF8" stroke-opacity="0.3"/>
+        <circle cx="18" cy="17" r="4.5" fill="#A78BFA">
+          <animate attributeName="opacity" values="0.35;1;0.35" dur="1.3s" repeatCount="indefinite"/>
+        </circle>
+        <text x="32" y="21" fill="#C4B5FD" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Thought for 2s · Verified Vision diagram &amp; session flow</text>
+        <text x="658" y="21" fill="#64748B" font-size="11">▾</text>
+      </g>
+
+      <!-- Animated Streaming Code & Markdown Card -->
+      <g transform="translate(34 78)">
+        <rect width="680" height="96" rx="12" fill="#0D1226" stroke="#38BDF8" stroke-opacity="0.25"/>
+        <rect width="680" height="24" rx="12" fill="#151B36"/>
+        <rect y="12" width="680" height="12" fill="#151B36"/>
+        <text x="14" y="16" fill="#7DD3FC" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">typescript · modules/auth/actions/index.ts</text>
+        <text x="640" y="16" fill="#34D399" font-family="'Segoe UI', sans-serif" font-size="10">✓ Copy</text>
+
+        <g transform="translate(14 34)" clip-path="url(#streamClip)" font-family="'JetBrains Mono', monospace" font-size="11.5">
+          <text y="12" fill="#C084FC">export const <tspan fill="#38BDF8">requireAuth</tspan><tspan fill="#E2E8F0"> = async () =&gt; {</tspan></text>
+          <text y="30" fill="#E2E8F0">  const session = await <tspan fill="#34D399">auth.api.getSession</tspan>({ headers: await headers() });</text>
+          <text y="48" fill="#E2E8F0">  if (!session) return <tspan fill="#FBBF24">redirect</tspan>(<tspan fill="#A7F3D0">"/sign-in"</tspan>); return session; }</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- FLOATING BOTTOM COMPOSER -->
+    <g transform="translate(306 402)">
+      <rect width="714" height="92" rx="16" fill="#11152A" stroke="#6366F1" stroke-opacity="0.5" stroke-width="1.3"/>
+      <text x="18" y="30" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12.5">Ask a follow-up, or paste/drop images, PDFs &amp; code...</text>
+      <rect x="336" y="17" width="2" height="16" rx="1" fill="#818CF8">
+        <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+      </rect>
+
+      <line x1="14" y1="50" x2="700" y2="50" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+      <!-- Bottom controls: Attach, Model Selector, Persona, Streaming Pulse, Send/Stop -->
+      <rect x="14" y="58" width="26" height="24" rx="7" fill="#181E38" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <text x="27" y="74" text-anchor="middle" fill="#94A3B8" font-size="12">📎</text>
+
+      <rect x="48" y="58" width="186" height="24" rx="7" fill="#181E38" stroke="#38BDF8" stroke-opacity="0.35"/>
+      <text x="60" y="74" fill="#E0F2FE" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">✦ Nemotron 3.5 Super VL  👁</text>
+
+      <rect x="242" y="58" width="84" height="24" rx="7" fill="#6366F1" fill-opacity="0.18" stroke="#6366F1" stroke-opacity="0.45"/>
+      <text x="284" y="74" text-anchor="middle" fill="#C7D2FE" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">⚙ Coder</text>
+
+      <!-- Live Streaming indicator -->
+      <circle cx="344" cy="70" r="3.5" fill="#10B981">
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="1.1s" repeatCount="indefinite"/>
+      </circle>
+      <text x="354" y="73.5" fill="#6EE7B7" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">Streaming</text>
+
+      <!-- Send Button -->
+      <rect x="670" y="56" width="30" height="28" rx="9" fill="url(#accent)"/>
+      <path d="M685 76V64M685 64L680.5 68.5M685 64L689.5 68.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <rect x="2" y="2" width="1096" height="516" rx="18" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.6" fill="none"/>
+</svg>

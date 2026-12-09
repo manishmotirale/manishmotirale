@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-label="Gen-V AI Application Generator Banner">
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c0e"/>
+      <stop offset="50%" stop-color="#0d171a"/>
+      <stop offset="100%" stop-color="#091216"/>
+    </linearGradient>
+    <radialGradient id="emeraldGlow" cx="50%" cy="15%" r="60%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#14b8a6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1e2d33"/>
+    </pattern>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .scan { animation: scanMove 4.5s ease-in-out infinite; }
+    .pulseDot { animation: pulseNode 2s ease-in-out infinite; }
+    .flowLine { stroke-dasharray: 6 6; animation: flowDash 1.5s linear infinite; }
+    .orb { transform-origin: 480px 120px; animation: orbPulse 4s ease-in-out infinite; }
+    @keyframes scanMove { 0% { transform: translateX(-320px); } 100% { transform: translateX(960px); } }
+    @keyframes pulseNode { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @keyframes flowDash { to { stroke-dashoffset: -24; } }
+    @keyframes orbPulse { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- Base container -->
+  <rect x="2" y="2" width="956" height="236" rx="20" fill="url(#heroBg)" stroke="#1d3238" stroke-width="1.5"/>
+  <rect x="2" y="2" width="956" height="236" rx="20" fill="url(#dotGrid)" opacity="0.7"/>
+  <rect x="2" y="2" width="956" height="236" rx="20" fill="url(#emeraldGlow)" class="orb"/>
+
+  <!-- Top animated neon beam -->
+  <clipPath id="topClip"><rect x="2" y="2" width="956" height="4" rx="2"/></clipPath>
+  <g clip-path="url(#topClip)">
+    <rect x="0" y="2" width="320" height="3" fill="url(#scanGrad)" class="scan"/>
+  </g>
+
+  <!-- Live status pill -->
+  <rect x="330" y="24" width="300" height="26" rx="13" fill="#0d1d1a" stroke="#10b981" stroke-opacity="0.45"/>
+  <circle cx="348" cy="37" r="4" fill="#10b981" class="pulseDot"/>
+  <text x="488" y="41" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">NEXT.JS 16 · E2B SANDBOX · AI AGENT</text>
+
+  <!-- Main Title -->
+  <text x="480" y="110" text-anchor="middle" fill="url(#titleGrad)" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="4">GEN-V</text>
+
+  <!-- Subtitle -->
+  <text x="480" y="144" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="500">Turn Natural Language into Live, Full-Stack Next.js Applications</text>
+
+  <!-- Animated workflow pipeline pills -->
+  <line x1="205" y1="190" x2="755" y2="190" stroke="#10b981" stroke-opacity="0.65" stroke-width="1.8" class="flowLine"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" text-anchor="middle">
+    <rect x="135" y="174" width="122" height="32" rx="9" fill="#0f1b20" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="196" y="194" fill="#e2e8f0">1. PROMPT</text>
+
+    <rect x="319" y="174" width="132" height="32" rx="9" fill="#0f1b20" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="385" y="194" fill="#e2e8f0">2. GENERATE</text>
+
+    <rect x="512" y="174" width="128" height="32" rx="9" fill="#0f1b20" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="576" y="194" fill="#e2e8f0">3. PREVIEW</text>
+
+    <rect x="702" y="174" width="122" height="32" rx="9" fill="#0f1b20" stroke="#a78bfa" stroke-opacity="0.5"/>
+    <text x="763" y="194" fill="#e2e8f0">4. EXPORT</text>
+  </g>
+</svg>
