@@ -230,12 +230,12 @@ export function ContactTerminalForm() {
             >
               &gt; Message <span className="text-[#ef4444]">*</span>
             </label>
+            
             <textarea
               id="contact-message"
               name="message"
               rows={4}
               required
-              data-lenis-prevent
               data-lenis-prevent
               placeholder="Tell me about a full-stack role, internship opportunity, hackathon team, or project collaboration..."
               value={message}
@@ -250,6 +250,7 @@ export function ContactTerminalForm() {
               }
               className="w-full resize-y rounded-lg border border-[#f5f0e6]/14 bg-[#050505] px-3.5 py-2.5 text-sm text-[#f5f0e6] placeholder-[#a3a3a3]/45 transition focus:border-[#ef4444]"
             />
+
             {errors.message && (
               <p
                 id="contact-message-error"
