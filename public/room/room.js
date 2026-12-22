@@ -302,8 +302,8 @@ const glowMat = new THREE.ShaderMaterial({
 // (screen, notes, fairy-light glow, dust), which stay in register because the page moves its camera along that path too.
 const PATH = { frames: 48, fps: 24, t0: Math.tan(36 * Math.PI / 180), t1: Math.tan(meta.camB.fov * Math.PI / 360) };
 const filmMat = new THREE.ShaderMaterial({
-  uniforms: { tV: { value: null }, uScale: { value: new THREE.Vector2(1, 1) } },
-  vertexShader: `uniform vec2 uScale; varying vec2 vUv; void main(){ vUv = 0.5 + position.xy * uScale * 0.5; gl_Position = vec4(position.xy, 0.9999, 1.0); }`,
+  uniforms: { tV: { value: null }, uScale: { value: new THREE.Vector2(1, 1) }, uOffset: { value: new THREE.Vector2(0, 0) } },
+  vertexShader: `uniform vec2 uScale, uOffset; varying vec2 vUv; void main(){ vUv = 0.5 + position.xy * uScale * 0.5 + uOffset; gl_Position = vec4(position.xy, 0.9999, 1.0); }`,
   fragmentShader: `uniform sampler2D tV; varying vec2 vUv;
     // video pixels arrive display-encoded; the rest of the scene is worked in linear light, so decode them here
     void main(){ vec3 c = texture2D(tV, clamp(vUv, 0.0, 1.0)).rgb; c = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); gl_FragColor = vec4(c, 1.0); }`,
@@ -346,14 +346,41 @@ function showFilm(f) {
 }
 
 // ---------------------------------------------------------------- camera framing
+// At wide/short viewports (e.g. 1920x935, aspect ~2.05), a fixed 67° horizontal FOV shrinks vertical FOV to ~35.8°,
+// slicing off the top of the wall posters (+21.1° above fwdA). Because camA is a 1:1 square 72°x72° render, we can
+// gently widen horizontal FOV up to 70.2° AND pitch the seat look-target slightly upward inside camA's +36° vertical
+// headroom so every wall poster and the desk keyboard stay uncropped simultaneously.
 const camPos0 = B(meta.camA.pos), camUp = B(meta.camA.up), fwdA = B(meta.camA.fwd).normalize();
-const lookTarget = camPos0.clone().addScaledVector(fwdA, camPos0.distanceTo(screenCenter));
+const seatDist = camPos0.distanceTo(screenCenter);
+const lookTarget = camPos0.clone().addScaledVector(fwdA, seatDist);
+let seatLiftRad = 0, parScaleX = 1;
 camera.up.copy(camUp);
+function horizFov(aspect) {
+  if (aspect <= 1.5) return MAX_FOV;
+  return Math.min(70.2, MAX_FOV + (aspect - 1.5) * 4.5);
+}
 function roomFov() {
   const aspect = innerWidth / innerHeight;
-  return aspect >= 1 ? THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(MAX_FOV) / 2) / aspect)) : MAX_FOV;
+  const hf = horizFov(aspect);
+  return aspect >= 1 ? THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(hf) / 2) / aspect)) : MAX_FOV;
 }
-function fitFov() { camera.aspect = innerWidth / innerHeight; camera.fov = roomFov(); camera.updateProjectionMatrix(); }
+function fitFov() {
+  const aspect = innerWidth / innerHeight;
+  const vf = roomFov();
+  const halfVf = vf / 2;
+  // Wall posters reach +21.1° (and top mini card reaches +22.2°) above fwdA; desk keyboard sits at -10.7° below fwdA.
+  const needLift = Math.max(0, 23.4 - halfVf);
+  const maxBottomSafe = Math.max(0, halfVf - 11.8);
+  const maxProjSafe = Math.max(0, 34.5 - halfVf);
+  const liftDeg = aspect >= 1 ? Math.min(needLift, maxBottomSafe, maxProjSafe) : 0;
+  seatLiftRad = THREE.MathUtils.degToRad(liftDeg);
+  const dir = fwdA.clone().multiplyScalar(Math.cos(seatLiftRad)).addScaledVector(camUp, Math.sin(seatLiftRad)).normalize();
+  lookTarget.copy(camPos0).addScaledVector(dir, seatDist);
+  parScaleX = aspect > 1.5 ? Math.max(0.25, (71.2 - horizFov(aspect)) / (71.2 - MAX_FOV)) : 1;
+  camera.aspect = aspect;
+  camera.fov = vf;
+  camera.updateProjectionMatrix();
+}
 fitFov(); camera.position.copy(camPos0); camera.lookAt(lookTarget);
 
 // ---------------------------------------------------------------- post: gentle bloom, vignette, grain
@@ -892,6 +919,7 @@ function frame(now) {
           const tf = PATH.t0 + (PATH.t1 - PATH.t0) * p;   // the lens that frame was rendered with (square)
           const th = THREE.MathUtils.lerp(Math.tan(zoom.fovFrom * D2R / 2), Math.tan(zoom.fovTo * D2R / 2), e);   // what the window shows of it
           filmMat.uniforms.uScale.value.set(th * camera.aspect / tf, th / tf);
+          filmMat.uniforms.uOffset.value.set(0, (1 - e) * (Math.tan(seatLiftRad) / (2 * PATH.t0)));
         }
       }
     }
@@ -912,7 +940,7 @@ function frame(now) {
       } else { camera.up.copy(camUp); setFov(roomFov()); }
     }
   } else if (!zoomed) {
-    par.set(Math.sin(t * 0.21) * 0.010 + mouse.x * 0.028, Math.sin(t * 0.17 + 1.3) * 0.007 + mouse.y * 0.016, 0);
+    par.set((Math.sin(t * 0.21) * 0.010 + mouse.x * 0.028) * parScaleX, Math.sin(t * 0.17 + 1.3) * 0.007 + mouse.y * 0.016, 0);
     camera.position.copy(camPos0).add(par); camera.lookAt(lookTarget);
   }
   const live = zoomed && !zoom && crt.classList.contains('on');
