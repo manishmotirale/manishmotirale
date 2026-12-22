@@ -21,7 +21,7 @@ body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }
 #fx { z-index: 3; pointer-events: none; }
 #grain {
   position: fixed; inset: 0; z-index: 6; pointer-events: none;
-  opacity: .11; mix-blend-mode: overlay; background-repeat: repeat;
+  opacity: .035; background-repeat: repeat;
 }
 /* a machine that cannot keep up drops the page-wide grain blend first (main.js adds .kz-lite); it costs a full-screen pass per frame */
 .kz-lite #grain { display: none; }
@@ -80,13 +80,13 @@ body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }
 .msgtext p { margin: 0; }
 .lead { font: 16px/1.4 var(--ui-font); color: #111; }
 .role { margin-top: 9px !important; font-size: 12px; color: #5b5a52; }
-.row { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 18px; }
 .chk { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #222; }
 .chk .box { width: 13px; height: 13px; border: 1px solid #1c5180; background: linear-gradient(135deg, #dcdcd7, #fff); position: relative; }
 .chk .box::after { content: ""; position: absolute; left: 3px; top: 0px; width: 4px; height: 7px; border: solid #21a121; border-width: 0 2px 2px 0; transform: rotate(40deg); }
-.btns { display: flex; gap: 8px; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .xpbtn {
-  font: 12px var(--ui-font); color: #000; min-width: 112px; height: 25px; padding: 0 14px;
+  font: 12px var(--ui-font); color: #000; min-width: 96px; height: 25px; padding: 0 11px;
   border: 1px solid #003c74; border-radius: 3px;
   background: linear-gradient(180deg, #ffffff 0%, #f7f6f1 40%, #efede4 75%, #dcd6c6 100%);
   box-shadow: inset 0 -2px 0 rgba(200,192,170,.6), inset 0 1px 0 #fff;

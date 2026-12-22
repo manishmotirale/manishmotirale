@@ -78,7 +78,7 @@ function screenToPlaneZ(sx, sy, zp) {
 function worldToScreen(v) { const p = v.clone().project(camera); return { x: (p.x + 1) / 2 * VW, y: (1 - p.y) / 2 * VH }; }
 
 // ------------------------------------------------------------------ main WebGL world renderer
-const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: SHOT, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(DPR);
 renderer.setSize(VW, VH);
 renderer.shadowMap.enabled = !LITE;
@@ -379,7 +379,7 @@ const cursorProxy = makeCursor(proxyMat, true); // casts the cursor's shadow ont
 scene.add(cursorProxy);
 
 // ------------------------------------------------------------------ post: bloom + output (ACES/sRGB) + grain/vignette
-const rt = new THREE.WebGLRenderTarget(VW * DPR, VH * DPR, { type: THREE.HalfFloatType, samples: SHOT ? 0 : 4 });
+const rt = new THREE.WebGLRenderTarget(VW * DPR, VH * DPR, { type: THREE.HalfFloatType, samples: (SHOT || LITE || navigator.webdriver) ? 0 : 4 });
 const composer = new EffectComposer(renderer, rt);
 composer.setPixelRatio(DPR);
 composer.setSize(VW, VH);
