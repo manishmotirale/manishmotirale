@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="100%" role="img" aria-label="Manish XP — Manish Aadhar Motirale Interactive 3D Portfolio">
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07193d"/>
+      <stop offset="52%" stop-color="#1345a8"/>
+      <stop offset="100%" stop-color="#1e63d6"/>
+    </linearGradient>
+    <linearGradient id="winBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b7bff"/>
+      <stop offset="18%" stop-color="#4592ff"/>
+      <stop offset="58%" stop-color="#0a52d6"/>
+      <stop offset="100%" stop-color="#073ba3"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4cb82b"/>
+      <stop offset="100%" stop-color="#216814"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69d137"/>
+      <stop offset="100%" stop-color="#2c7f19"/>
+    </linearGradient>
+    <linearGradient id="startGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5cc843"/>
+      <stop offset="100%" stop-color="#2a861b"/>
+    </linearGradient>
+    <linearGradient id="scanGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#9ec5ff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="310" rx="14"/>
+    </clipPath>
+    <style>
+      .cloud-a { animation: driftA 22s ease-in-out infinite alternate; }
+      .cloud-b { animation: driftB 28s ease-in-out infinite alternate; }
+      .vox-float { animation: bob 4.2s ease-in-out infinite; }
+      .vox-float-2 { animation: bob 4.8s ease-in-out 1.1s infinite; }
+      .cursor-blink { animation: blink 1.2s steps(2, start) infinite; }
+      .led-pulse { animation: led 2.4s ease-in-out infinite; }
+      @keyframes driftA { from { transform: translateX(-14px); } to { transform: translateX(22px); } }
+      @keyframes driftB { from { transform: translateX(18px); } to { transform: translateX(-20px); } }
+      @keyframes bob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes led { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .cloud-a, .cloud-b, .vox-float, .vox-float-2, .cursor-blink, .led-pulse { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Sky -->
+    <rect width="1200" height="310" fill="url(#skyBg)"/>
+
+    <!-- Drifting Soft Clouds -->
+    <g class="cloud-a" fill="#ffffff" opacity="0.16">
+      <ellipse cx="190" cy="86" rx="95" ry="26"/>
+      <ellipse cx="235" cy="76" rx="62" ry="24"/>
+      <ellipse cx="150" cy="79" rx="52" ry="20"/>
+    </g>
+    <g class="cloud-b" fill="#ffffff" opacity="0.14">
+      <ellipse cx="980" cy="72" rx="110" ry="28"/>
+      <ellipse cx="930" cy="60" rx="68" ry="23"/>
+      <ellipse cx="1035" cy="64" rx="56" ry="20"/>
+    </g>
+
+    <!-- Rolling Grass Hills -->
+    <path d="M0,244 Q310,192 640,232 T1200,214 L1200,310 L0,310 Z" fill="url(#hillBack)"/>
+    <path d="M0,262 Q260,218 590,250 T1200,236 L1200,310 L0,310 Z" fill="url(#hillFront)"/>
+
+    <!-- Floating Voxel Window Emblem (Left) -->
+    <g class="vox-float" transform="translate(56, 62)">
+      <rect x="0" y="0" width="96" height="84" rx="8" fill="#ece9d8" stroke="#0831d9" stroke-width="3"/>
+      <rect x="1.5" y="1.5" width="93" height="20" rx="6" fill="url(#winBar)"/>
+      <circle cx="82" cy="11.5" r="4.5" fill="#e04b32"/>
+      <rect x="12" y="31" width="32" height="20" rx="2" fill="#3f86e6"/>
+      <rect x="50" y="31" width="34" height="20" rx="2" fill="#f59e0b"/>
+      <rect x="12" y="56" width="32" height="18" rx="2" fill="#46ad35"/>
+      <rect x="50" y="56" width="34" height="18" rx="2" fill="#7c5cf6"/>
+    </g>
+
+    <!-- Floating Retro CRT Emblem (Right) -->
+    <g class="vox-float-2" transform="translate(1032, 62)">
+      <rect x="0" y="0" width="112" height="88" rx="10" fill="#d5c3a6" stroke="#5a4128" stroke-width="2.5"/>
+      <rect x="11" y="10" width="90" height="60" rx="5" fill="#0b1f47" stroke="#2c4e8a" stroke-width="1.5"/>
+      <path d="M11,56 Q56,42 101,53 L101,70 L11,70 Z" fill="#3ca629"/>
+      <rect x="26" y="24" width="58" height="24" rx="3" fill="#ece9d8" stroke="#1b58d6" stroke-width="1.5"/>
+      <rect x="26" y="24" width="58" height="6" rx="2" fill="#1b58d6"/>
+      <circle class="led-pulse" cx="96" cy="79" r="3.5" fill="#4ade80"/>
+      <rect x="14" y="76" width="34" height="6" rx="2" fill="#b08b63"/>
+    </g>
+
+    <!-- Center Typography & Identity -->
+    <g transform="translate(182, 54)">
+      <!-- Eyebrow -->
+      <rect x="0" y="0" width="298" height="24" rx="12" fill="rgba(7, 25, 61, 0.55)" stroke="rgba(255,255,255,0.32)" stroke-width="1"/>
+      <circle class="led-pulse" cx="15" cy="12" r="4" fill="#4ade80"/>
+      <text x="27" y="16" fill="#e8f1ff" font-family="Tahoma, Verdana, Segoe UI, sans-serif" font-size="11.5" font-weight="bold" letter-spacing="0.8">3D ROOM + RETRO CRT + DESKTOP OS</text>
+
+      <!-- Main Product Wordmark + Full Owner Name -->
+      <text x="0" y="78" fill="#ffffff" font-family="Tahoma, Verdana, Segoe UI, sans-serif" font-size="52" font-weight="bold" letter-spacing="-0.8">Manish</text>
+      <text x="192" y="56" fill="#ff8c24" font-family="Tahoma, Verdana, Segoe UI, sans-serif" font-size="28" font-weight="bold">xp</text>
+      <text x="242" y="76" fill="#dbeaff" font-family="Tahoma, Verdana, Segoe UI, sans-serif" font-size="25" font-weight="bold">·  Manish Aadhar Motirale</text>
+
+      <!-- Role & Academic Summary -->
+      <text x="2" y="108" fill="#f2f7ff" font-family="Tahoma, Verdana, Segoe UI, sans-serif" font-size="16" font-weight="600">
+        Full-Stack Software Engineer  ·  AI &amp; LLM Workflows  ·  B.E. Computer Engineering @ SPPU (9.02 / 10 CGPA)
+      </text>
+      <text x="2" y="133" fill="#cfe2ff" font-family="Tahoma, Verdana, Segoe UI, sans-serif" font-size="13.5">
+        1st Place Avishkar (SPPU)  ·  Web Dev Intern @ The Developers Arena  ·  Google Gemini Student Ambassador  ·  Pune, India
+        <tspan class="cursor-blink" fill="#ffcf5c" font-weight="bold">_</tspan>
+      </text>
+
+      <!-- Proof Chips -->
+      <g transform="translate(0, 152)" font-family="Tahoma, Verdana, Segoe UI, sans-serif" font-size="11.5" font-weight="bold">
+        <rect x="0" y="0" width="154" height="25" rx="4" fill="#0d2c6c" stroke="#7fb0ff" stroke-width="1"/>
+        <text x="77" y="16.5" text-anchor="middle" fill="#ffffff">10 Verified Projects</text>
+
+        <rect x="164" y="0" width="166" height="25" rx="4" fill="#0d2c6c" stroke="#7fb0ff" stroke-width="1"/>
+        <text x="247" y="16.5" text-anchor="middle" fill="#ffd97d">9.02 CGPA · 0 Backlogs</text>
+
+        <rect x="340" y="0" width="174" height="25" rx="4" fill="#0d2c6c" stroke="#7fb0ff" stroke-width="1"/>
+        <text x="427" y="16.5" text-anchor="middle" fill="#8cf5b2">30s Tour + Lite Mode</text>
+
+        <rect x="524" y="0" width="194" height="25" rx="4" fill="#0d2c6c" stroke="#7fb0ff" stroke-width="1"/>
+        <text x="621" y="16.5" text-anchor="middle" fill="#ffffff">7 Games + YouTube Player</text>
+      </g>
+    </g>
+
+    <!-- Subtle Animated CRT Scanbeam -->
+    <rect x="0" y="-60" width="1200" height="54" fill="url(#scanGlow)">
+      <animate attributeName="y" from="-60" to="320" dur="6.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- XP Luna Taskbar Footer Strip -->
+    <rect x="0" y="276" width="1200" height="34" fill="url(#winBar)"/>
+    <line x1="0" y1="276" x2="1200" y2="276" stroke="#6aa9ff" stroke-width="1"/>
+    <path d="M0,276 H112 C122,276 126,284 126,293 C126,302 122,310 112,310 H0 Z" fill="url(#startGreen)"/>
+    <text x="24" y="298" fill="#ffffff" font-family="Tahoma, Verdana, sans-serif" font-size="16" font-weight="bold" font-style="italic">start</text>
+
+    <rect x="140" y="281" width="210" height="24" rx="3" fill="#1852c2" stroke="#4d8aff" stroke-width="1"/>
+    <text x="154" y="297" fill="#ffffff" font-family="Tahoma, Verdana, sans-serif" font-size="12">Welcome to Manish XP</text>
+
+    <rect x="358" y="281" width="186" height="24" rx="3" fill="#2364de" stroke="#679eff" stroke-width="1"/>
+    <text x="372" y="297" fill="#ffffff" font-family="Tahoma, Verdana, sans-serif" font-size="12">MyCity — Manish Explorer</text>
+
+    <rect x="552" y="281" width="144" height="24" rx="3" fill="#1852c2" stroke="#4d8aff" stroke-width="1"/>
+    <text x="566" y="297" fill="#ffffff" font-family="Tahoma, Verdana, sans-serif" font-size="12">My Resume (2p)</text>
+
+    <rect x="1048" y="276" width="152" height="34" fill="#0e7be0"/>
+    <circle class="led-pulse" cx="1070" cy="293" r="4.5" fill="#ffd43b"/>
+    <text x="1086" y="297" fill="#ffffff" font-family="Tahoma, Verdana, sans-serif" font-size="12">Pune · IST</text>
+
+    <!-- Outer Border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="308.5" rx="14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  </g>
+</svg>

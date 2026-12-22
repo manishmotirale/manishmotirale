@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520">
+  <rect width="720" height="520" fill="#1b1326"/>
+  <rect x="24" y="24" width="672" height="472" fill="none" stroke="#c084fc" stroke-width="4"/>
+  <text x="52" y="78" fill="#c084fc" font-family="Tahoma, Verdana, sans-serif" font-weight="bold" font-size="18" letter-spacing="1.2">LIVE ON VERCEL · PPTX EXPORT</text>
+  <text x="52" y="156" fill="#fff6e6" font-family="Tahoma, Verdana, sans-serif" font-weight="bold" font-size="44">DeckGen</text>
+  <text x="52" y="204" fill="#e2d1b8" font-family="Tahoma, Verdana, sans-serif" font-size="25">AI Presentation &amp; Slide Copilot</text>
+  <line x1="52" y1="246" x2="668" y2="246" stroke="rgba(255,246,230,0.22)" stroke-width="2"/>
+  <text x="52" y="302" fill="#f3e7d3" font-family="Tahoma, Verdana, sans-serif" font-size="19">TanStack Start · React 19 · Vite + Nitro · Prisma 7 · Editable</text>
+  <text x="52" y="334" fill="#f3e7d3" font-family="Tahoma, Verdana, sans-serif" font-size="19">PowerPoint Export</text>
+  <rect x="52" y="416" width="616" height="3" fill="#c084fc"/>
+  <text x="52" y="456" fill="#fff6e6" font-family="Tahoma, Verdana, sans-serif" font-weight="bold" font-size="17">MANISH AADHAR MOTIRALE · PUNE, INDIA · GITHUB.COM/MANISHMOTIRALE</text>
+</svg>

@@ -1,0 +1,368 @@
+/* My Music — XP Luna YouTube IFrame Player */
+.ym-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ece9d8;
+  color: #111;
+  font: 12px/1.4 Tahoma, Verdana, sans-serif;
+  user-select: none;
+}
+
+.ym-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 332px 1fr;
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.ym-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 240px;
+  min-height: 0;
+}
+
+/* Always strictly >= 200x200 px visible official YouTube IFrame Player */
+.ym-videobox {
+  position: relative;
+  width: 100%;
+  min-width: 240px;
+  height: 216px;
+  min-height: 208px;
+  background: #0b0f18;
+  border: 2px solid #7f9db9;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #000;
+  flex-shrink: 0;
+}
+
+.ym-videobox iframe,
+.ym-yt-slot {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 200px;
+  min-height: 200px;
+  border: 0;
+  display: block;
+}
+
+.ym-now {
+  background: linear-gradient(180deg, #1b3668 0%, #102142 100%);
+  border: 1px solid #0b1833;
+  border-radius: 4px;
+  padding: 8px 10px;
+  color: #eef4ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.ym-state-pill {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffd580;
+  margin-bottom: 4px;
+}
+
+.ym-state-pill.on {
+  background: #2f9e44;
+  color: #fff;
+}
+
+.ym-now-title {
+  font-weight: bold;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #fff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ym-now-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #b7cdf5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ym-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #f6f4ec;
+  border: 1px solid #aca899;
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+.ym-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ym-ctl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 9px;
+}
+
+.ym-play {
+  flex: 1;
+  font-weight: bold;
+}
+
+.ym-ctl.muted {
+  opacity: 0.65;
+}
+
+.ym-vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ym-vol {
+  flex: 1;
+  accent-color: #245edc;
+  cursor: pointer;
+}
+
+.ym-vol-pct {
+  width: 40px;
+  text-align: right;
+  font-size: 11px;
+  color: #3a3a3a;
+  font-variant-numeric: tabular-nums;
+}
+
+.ym-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  border: 1px solid #7f9db9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ym-pl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  background: linear-gradient(180deg, #eef4ff 0%, #d9e7ff 100%);
+  border-bottom: 1px solid #b5c9eb;
+}
+
+.ym-pl-headings {
+  min-width: 0;
+}
+
+.ym-pl-title {
+  font-weight: bold;
+  font-size: 13px;
+  color: #0e2a66;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ym-pl-meta {
+  font-size: 11px;
+  color: #465d87;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ym-ext {
+  text-decoration: none;
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ym-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.ym-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #eef0f4;
+  cursor: pointer;
+}
+
+.ym-row:hover {
+  background: #f0f5ff;
+}
+
+.ym-row.active {
+  background: #316ac5;
+  color: #fff;
+}
+
+.ym-row.blocked {
+  opacity: 0.48;
+}
+
+.ym-num {
+  width: 22px;
+  font-size: 11px;
+  color: #6b7688;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.ym-row.active .ym-num,
+.ym-row.active .ym-tr-art,
+.ym-row.active .ym-tr-dur {
+  color: #dce9ff;
+}
+
+.ym-tr-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ym-tr-title {
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ym-tr-art {
+  font-size: 11px;
+  color: #5d697d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ym-tr-dur {
+  font-size: 10.5px;
+  color: #6c778b;
+  flex-shrink: 0;
+}
+
+.ym-empty {
+  padding: 18px 14px;
+  color: #4f5b6e;
+  font-size: 12px;
+}
+
+.ym-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px 6px 0;
+  background: #ece9d8;
+  border-bottom: 1px solid #919b9c;
+}
+
+.ym-tab {
+  cursor: pointer;
+  padding: 4px 10px 5px;
+  border: 1px solid #919b9c;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #faf9f4 0%, #e4e1d1 100%);
+  font: 11px Tahoma, Verdana, sans-serif;
+  color: #222;
+}
+
+.ym-tab.active {
+  background: #fff;
+  color: #0b2e78;
+  font-weight: bold;
+  position: relative;
+  top: 1px;
+  padding-bottom: 6px;
+}
+
+.ym-search-bar {
+  display: flex;
+  gap: 6px;
+  padding: 7px 8px;
+  background: #f5f3ea;
+  border-bottom: 1px solid #d5d0be;
+}
+
+.ym-search-bar[hidden] {
+  display: none;
+}
+
+.ym-search-in {
+  flex: 1;
+  min-width: 0;
+}
+
+.ym-lyrics {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  background: #fff;
+}
+
+.ym-lyrics[hidden] {
+  display: none;
+}
+
+.ym-lyr-head {
+  font-weight: bold;
+  font-size: 12.5px;
+  color: #0e2a66;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #dbe4f5;
+}
+
+.ym-lyr-text {
+  margin: 0;
+  font: 12.5px/1.62 Tahoma, Verdana, sans-serif;
+  color: #1f2430;
+  white-space: pre-wrap;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media (max-width: 640px) {
+  .ym-body {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .ym-right {
+    min-height: 180px;
+  }
+}

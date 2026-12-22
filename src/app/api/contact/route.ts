@@ -1,201 +1,168 @@
-import { NextResponse } from "next/server";
-import { EMAIL_ADDRESS } from "@/data/portfolio";
+import { NextRequest, NextResponse } from "next/server";
 
-interface ContactPayload {
-  name?: unknown;
-  email?: unknown;
-  message?: unknown;
-  company?: unknown; // Honeypot field — must stay empty
+const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
+const DEFAULT_TO = "manishmotirale@gmail.com";
+
+const WINDOW_MS = 10 * 60_000;
+const LIMIT = 5;
+const hits = new Map<string, number[]>();
+
+function oneLine(val: unknown, max: number): string {
+  return String(val ?? "")
+    .replace(/[\u0000-\u001F\u007F]+/g, " ")
+    .trim()
+    .slice(0, max);
 }
 
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX = 5;
-const ipHits = new Map<string, { count: number; resetAt: number }>();
+function cleanText(val: unknown, max: number): string {
+  return String(val ?? "")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/\r\n?/g, "\n")
+    .trim()
+    .slice(0, max);
+}
 
-function isRateLimited(ip: string): boolean {
+function clientIp(req: NextRequest): string {
+  const fwd = req.headers.get("x-forwarded-for");
+  if (fwd) return fwd.split(",")[0]?.trim() || "unknown";
+  return req.headers.get("x-real-ip") || "unknown";
+}
+
+function checkRateLimit(ip: string): { ok: boolean; retryAfter: number } {
   const now = Date.now();
-  const entry = ipHits.get(ip);
-  if (!entry || now > entry.resetAt) {
-    ipHits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
+  const prev = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  if (prev.length >= LIMIT) {
+    const oldest = prev[0] ?? now;
+    const retryAfter = Math.max(1, Math.ceil((oldest + WINDOW_MS - now) / 1000));
+    return { ok: false, retryAfter };
   }
-  if (entry.count >= RATE_LIMIT_MAX) {
-    return true;
+  prev.push(now);
+  hits.set(ip, prev);
+  if (hits.size > 500) {
+    for (const [k, v] of hits.entries()) {
+      if (v.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
+    }
   }
-  entry.count += 1;
-  return false;
+  return { ok: true, retryAfter: 0 };
 }
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export async function POST(req: NextRequest) {
+  const ct = req.headers.get("content-type") || "";
+  if (!ct.toLowerCase().includes("application/json")) {
+    return NextResponse.json({ ok: false, error: "expected_json" }, { status: 415 });
+  }
 
-export async function POST(request: Request) {
+  let body: Record<string, unknown> | null = null;
   try {
-    const forwardedFor = request.headers.get("x-forwarded-for");
-    const clientIp = forwardedFor?.split(",")[0]?.trim() || "local";
-
-    if (isRateLimited(clientIp)) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "Too many messages sent quickly. Please wait a minute and try again.",
-        },
-        { status: 429 }
-      );
+    const parsed = (await req.json()) as unknown;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      body = parsed as Record<string, unknown>;
     }
+  } catch {
+    body = null;
+  }
 
-    const body = (await request.json()) as ContactPayload;
+  if (!body) {
+    return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+  }
 
-    // Honeypot spam trap: return quiet success without sending
-    if (typeof body.company === "string" && body.company.trim().length > 0) {
-      return NextResponse.json({ ok: true, provider: "filtered" });
-    }
+  // Honeypot: bots fill hidden website field
+  if (body.website) {
+    return NextResponse.json({ ok: true }, { status: 200 });
+  }
 
-    const name = typeof body.name === "string" ? body.name.trim() : "";
-    const email = typeof body.email === "string" ? body.email.trim() : "";
-    const message = typeof body.message === "string" ? body.message.trim() : "";
+  const from = oneLine(body.from ?? body.email, 254);
+  const subject = oneLine(body.subject, 150) || "Hello from Manish XP";
+  const rawMessage = String(body.message ?? "");
+  const message = cleanText(rawMessage, 5000);
 
-    if (name.length < 2 || name.length > 100) {
-      return NextResponse.json(
-        { ok: false, error: "Please enter your name (2–100 characters)." },
-        { status: 400 }
-      );
-    }
+  const errors: string[] = [];
+  if (!EMAIL_RE.test(from)) errors.push("Please enter a valid email address.");
+  if (message.length < 2) errors.push("Please write a message.");
+  if (rawMessage.length > 5000) errors.push("Message is too long (max 5000 characters).");
 
-    if (!EMAIL_REGEX.test(email) || email.length > 160) {
-      return NextResponse.json(
-        { ok: false, error: "Please enter a valid email address." },
-        { status: 400 }
-      );
-    }
+  if (errors.length > 0) {
+    return NextResponse.json(
+      { ok: false, error: "validation_failed", errors },
+      { status: 400 },
+    );
+  }
 
-    if (message.length < 10 || message.length > 4000) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "Please enter a message between 10 and 4,000 characters.",
-        },
-        { status: 400 }
-      );
-    }
+  const ip = clientIp(req);
+  const rl = checkRateLimit(ip);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: "too_many_messages", retryAfter: rl.retryAfter },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfter) } },
+    );
+  }
 
-    const resendApiKey = process.env.RESEND_API_KEY?.trim();
-    const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || EMAIL_ADDRESS;
-    const fromEmail =
-      process.env.CONTACT_FROM_EMAIL?.trim() ||
-      "Portfolio Command Center <onboarding@resend.dev>";
-    const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT?.trim();
+  const toEmail =
+    process.env.CONTACT_TO || process.env.CONTACT_TO_EMAIL || DEFAULT_TO;
+  const resendKey = process.env.RESEND_API_KEY;
+  const formspreeUrl = process.env.FORMSPREE_ENDPOINT;
 
-    // Option A: Resend REST API
-    if (resendApiKey) {
-      const resendRes = await fetch("https://api.resend.com/emails", {
+  // 1. Resend provider
+  if (resendKey) {
+    try {
+      const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${resendApiKey}`,
+          Authorization: `Bearer ${resendKey}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: fromEmail,
-          to: [toEmail],
-          reply_to: email,
-          subject: `[Portfolio Contact] Message from ${name}`,
-          text: [
-            `New portfolio inquiry for Manish Motirale`,
-            `-----------------------------------------`,
-            `Name: ${name}`,
-            `Email: ${email}`,
-            ``,
-            `Message:`,
-            message,
-          ].join("\n"),
+          from:
+            process.env.CONTACT_FROM ||
+            process.env.CONTACT_FROM_EMAIL ||
+            "Manish XP <onboarding@resend.dev>",
+          to: toEmail
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          reply_to: from,
+          subject: `[Manish XP] ${subject}`,
+          text: `From: ${from}\nIP: ${ip}\n\n${message}\n`,
         }),
+        signal: AbortSignal.timeout(8000),
       });
-
-      if (!resendRes.ok) {
-        const errDetail = await resendRes.text().catch(() => "");
-        console.error("[contact/resend] Delivery error:", resendRes.status, errDetail);
-        return NextResponse.json(
-          {
-            ok: false,
-            error:
-              "Email provider rejected delivery. You can also reach out directly via manishmotirale@gmail.com.",
-          },
-          { status: 502 }
-        );
+      if (r.ok) {
+        return NextResponse.json({ ok: true }, { status: 200 });
       }
-
-      return NextResponse.json({
-        ok: true,
-        provider: "resend",
-        message: "Transmission received. Manish will reply soon.",
-      });
+      console.error("[api/contact] resend status", r.status);
+    } catch (e) {
+      console.error("[api/contact] resend failed", e);
     }
+  }
 
-    // Option B: Formspree Endpoint
-    if (formspreeEndpoint) {
-      const formspreeRes = await fetch(formspreeEndpoint, {
+  // 2. Formspree provider
+  if (formspreeUrl) {
+    try {
+      const r = await fetch(formspreeUrl, {
         method: "POST",
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name,
-          email,
+          email: from,
+          subject: `[Manish XP] ${subject}`,
           message,
-          _subject: `[Portfolio Contact] Message from ${name}`,
         }),
+        signal: AbortSignal.timeout(8000),
       });
-
-      if (!formspreeRes.ok) {
-        return NextResponse.json(
-          {
-            ok: false,
-            error:
-              "Form endpoint could not forward your message. Please email manishmotirale@gmail.com directly.",
-          },
-          { status: 502 }
-        );
+      if (r.ok) {
+        return NextResponse.json({ ok: true }, { status: 200 });
       }
-
-      return NextResponse.json({
-        ok: true,
-        provider: "formspree",
-        message: "Transmission received. Manish will reply soon.",
-      });
+    } catch (e) {
+      console.error("[api/contact] formspree failed", e);
     }
-
-    // Unconfigured provider: in production tell user cleanly with mailto fallback;
-    // in development acknowledge clearly so local QA works out of the box.
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[contact/dev-preview] Configure RESEND_API_KEY in .env.local to deliver live emails.", {
-        name,
-        email,
-        messageLength: message.length,
-      });
-      return NextResponse.json({
-        ok: true,
-        provider: "dev-preview",
-        message:
-          "Validated locally (dev preview mode). Set RESEND_API_KEY or FORMSPREE_ENDPOINT in Vercel/.env.local for live email delivery.",
-      });
-    }
-
-    return NextResponse.json(
-      {
-        ok: false,
-        fallbackMailto: true,
-        error:
-          "Direct form relay is not configured yet—opening your email client or write to manishmotirale@gmail.com.",
-      },
-      { status: 503 }
-    );
-  } catch {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: "Malformed request payload. Please check your inputs and try again.",
-      },
-      { status: 400 }
-    );
   }
+
+  // 3. Clean fallback: prefilled mailto URL opened automatically by Contact Me app
+  const mailBody = `${message}\n\n(from ${from})`;
+  const mailto = `mailto:${DEFAULT_TO}?subject=${encodeURIComponent(
+    subject,
+  )}&body=${encodeURIComponent(mailBody)}`;
+  return NextResponse.json({ ok: false, mailto }, { status: 200 });
 }
