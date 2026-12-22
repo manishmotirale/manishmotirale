@@ -16,26 +16,32 @@ import { getSite } from './lib/site.js';
 import { installCursors } from './lib/cursors.js';
 import { createWM } from './wm.js';
 import { createShell } from './shell.js';
+import { detectLite, setLitePreference } from './lib/lite.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
 const FPS = params.has('fps');
+const LITE_STATE = detectLite(location.search);
+const LITE = LITE_STATE.lite;
+const REDUCED_MOTION = LITE_STATE.reducedMotion;
 const EXPOSURE = 1.0;
 const FOV = 40;
 const IS_TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 const PHONE = !SHOT && (innerWidth < 768);
 const MOBILE = !SHOT && (PHONE || IS_TOUCH);
-const GRID = !SHOT && (innerWidth < 768 || innerWidth / innerHeight < 0.8); // portrait: icons in a tap grid
-document.documentElement.classList.toggle('kz-mobile', MOBILE);
+const GRID = (innerWidth < 768 || innerWidth / innerHeight < 0.8) && (!SHOT || LITE); // portrait: icons in a tap grid
+document.documentElement.classList.toggle('kz-mobile', MOBILE || (SHOT && innerWidth < 768));
 document.documentElement.classList.toggle('kz-touch', IS_TOUCH);
-// ?shot renders at a fixed design size (headless resizes the viewport right before capture)
-const VW = SHOT ? Number(params.get('w') || 1600) : innerWidth;
-const VH = SHOT ? Number(params.get('h') || 1000) : innerHeight;
+document.documentElement.classList.toggle('kz-lite', LITE);
+document.documentElement.classList.toggle('kz-reduced-motion', REDUCED_MOTION);
+// ?shot renders at a fixed design size unless testing mobile/lite viewports explicitly
+const VW = SHOT ? Number(params.get('w') || innerWidth || 1600) : innerWidth;
+const VH = SHOT ? Number(params.get('h') || innerHeight || 1000) : innerHeight;
 // pixel-mapped desktop plane: at z = 0, 1 world unit == 1 CSS px
 const D = (VH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 const ROOM = !SHOT && params.has('room');  // running on the CRT inside the room page
-const DPR_CAP = ROOM ? 1 : 1.25;           // the tube is small and soft by nature: extra pixels there are wasted work
-let DPR = SHOT ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, DPR_CAP);
+const DPR_CAP = (ROOM || LITE) ? 1 : 1.25; // the tube and Lite mode cap DPR at 1.0 to save fill rate
+let DPR = SHOT ? Number(params.get('dpr') || (LITE ? 1 : 2)) : Math.min(devicePixelRatio, DPR_CAP);
 const SUN = (params.get('sun') ? new THREE.Vector3(...params.get('sun').split(',').map(Number)) : new THREE.Vector3(-0.80, 0.58, 0.17)).normalize(); // toward the sun: upper-left-front
 const T_SHOT = 4.2;
 // the hero composition is authored in a 1600 x 1000 frame; other viewports scale it
@@ -75,7 +81,7 @@ function worldToScreen(v) { const p = v.clone().project(camera); return { x: (p.
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: SHOT, powerPreference: 'high-performance' });
 renderer.setPixelRatio(DPR);
 renderer.setSize(VW, VH);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !LITE;
 renderer.shadowMap.type = THREE.PCFShadowMap; // r187: PCFSoft was folded into PCF + radius
 renderer.shadowMap.autoUpdate = false;        // re-rendered only when a caster moves (see markShadow)
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -139,7 +145,7 @@ const clouds = CLOUDS.map((c) => {
 const grassU = W.grassUniforms();
 const terrain = W.makeTerrain(grassU);
 scene.add(terrain);
-const GRASS_COUNT = SHOT ? 460000 : PHONE ? Math.round(260000 * Math.min(1, (VW / VH) / 1.6)) : 260000;
+const GRASS_COUNT = LITE ? 32000 : SHOT ? 460000 : PHONE ? Math.round(260000 * Math.min(1, (VW / VH) / 1.6)) : 260000;
 const grass = W.makeGrass({ count: GRASS_COUNT, camZ: D, uniforms: grassU, halfFov: Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * VW / VH * 1.06 });
 scene.add(grass);
 
@@ -521,8 +527,9 @@ function render(skipWorld) {
   if (!skipWorld) {
     sky.position.copy(camera.position);
     renderer.info.reset();
-    if (shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; shadowRenders++; }
-    composer.render();
+    if (!LITE && shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; shadowRenders++; }
+    if (LITE) renderer.render(scene, camera);
+    else composer.render();
   }
   if (cssDirty) { cssDirty = false; labelRenderer.render(labelScene, camera); cssRenderer.render(cssScene, camera); }
   if (fxDirty) { renderFx(); fxRenders++; }
@@ -831,6 +838,15 @@ stage.onFrame((now) => {
 });
 stage.getTimeOfDay = () => tod;
 stage.todListeners = stage.todListeners || [];
+stage.lite = LITE;
+stage.liteReason = LITE_STATE.reason;
+stage.reducedMotion = REDUCED_MOTION;
+stage.toggleLite = () => {
+  setLitePreference(!LITE);
+  const u = new URL(location.href);
+  u.searchParams.delete('lite');
+  location.href = u.toString();
+};
 
 // ------------------------------------------------------------------ effects (grain / CRT)
 function setEffects({ grain, crt }) {
@@ -931,22 +947,26 @@ function loop(now) {
   const dt = last ? Math.min(100, now - last) : 16.7;
   last = now;
   trackFrame(now, dt);
-  simT += dt / 1000;
+  if (!REDUCED_MOTION) simT += dt / 1000;
   const t = T_SHOT + simT;
   // icon hover easing
   for (const o of iconObjs) {
     if (o.hover !== o.hoverT) { o.hover += (o.hoverT - o.hover) * Math.min(1, dt / 70); if (Math.abs(o.hover - o.hoverT) < 0.002) o.hover = o.hoverT; }
   }
   update(t);
-  for (const c of clouds) c.position.x += c.userData.drift * dt / 1000;
+  if (!REDUCED_MOTION) {
+    for (const c of clouds) c.position.x += c.userData.drift * dt / 1000;
+  }
   // icon bob shadows refresh at ~15 Hz (anything else that moves marks the shadow dirty itself)
-  shadowClock += dt;
-  if (shadowClock > 1000 / SHADOW_HZ) { shadowClock = 0; shadowDirty = true; }
+  if (!LITE && !REDUCED_MOTION) {
+    shadowClock += dt;
+    if (shadowClock > 1000 / SHADOW_HZ) { shadowClock = 0; shadowDirty = true; }
+  }
   for (const f of frameHooks) f(now, dt);
   // gentle mouse parallax over the desktop; eases back to the crisp rest pose when idle, over UI, or while working a window
   const idle = !ptr.has || now - ptr.t > 1500;
   const working = ptr.overUI || holdCount > 0 || wm.blocksParallax();
-  const k = (idle || working || ptr.touch || MOBILE) ? 0 : 1;
+  const k = (idle || working || ptr.touch || MOBILE || LITE || REDUCED_MOTION) ? 0 : 1;
   camTarget.set(REST_LIVE.x + ptr.nx * 36 * k, REST_LIVE.y - ptr.ny * 20 * k, REST_LIVE.z);
   const camMoving = camera.position.x !== camTarget.x || camera.position.y !== camTarget.y;
   if (camMoving) {
@@ -974,9 +994,10 @@ function loop(now) {
   //    pointer has been still for two seconds
   if (now - mediaCheck > 500) { mediaCheck = now; mediaOn = false; for (const v of document.getElementsByTagName('video')) if (!v.paused && !v.ended) { mediaOn = true; break; } }
   const covered = !camMoving && !todFrom && wm.coversDesktop();
-  const eco = (ROOM || slowLevel > 0 || mediaOn) && !camMoving && !todFrom && now - ptr.t > 2000;
+  const liteIdle = (LITE || REDUCED_MOTION) && !camMoving && !todFrom && now - ptr.t > 1200;
+  const eco = (ROOM || slowLevel > 0 || mediaOn || LITE) && !camMoving && !todFrom && now - ptr.t > 2000;
   halfTick = !halfTick;
-  render(covered || (eco && halfTick));
+  render(covered || liteIdle || (eco && halfTick));
 }
 let halfTick = false, mediaCheck = 0, mediaOn = false;
 
@@ -1002,6 +1023,8 @@ async function start() {
   cursor.visible = false; cursorProxy.visible = false;
   cursor.position.copy(CUR_HERO); cursorProxy.position.copy(CUR_HERO);
   setTimeOfDay(initialTimeOfDay(), { instant: true, remember: false });
+  if (LITE) setEffects({ grain: false, crt: false });
+  window.__kzLite = { lite: LITE, reason: LITE_STATE.reason, grassCount: GRASS_COUNT, dpr: DPR, reducedMotion: REDUCED_MOTION };
   renderOnce();
   window.__kzReady = true;
   shell.start({

@@ -10,13 +10,19 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createGuidedTour } from '../lib/tour.js';
+import { detectLite, setLitePreference } from '../lib/lite.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
+const LITE_STATE = detectLite(location.search);
+const LITE = LITE_STATE.lite;
+const REDUCED_MOTION = LITE_STATE.reducedMotion;
 if (SHOT) document.body.classList.add('shot');
+if (LITE) { document.body.classList.add('lite'); document.documentElement.classList.add('kz-lite'); }
+if (REDUCED_MOTION) document.body.classList.add('reduced-motion');
 // The room is a 2800 px render: past roughly 1560 canvas pixels of height there is no more detail to show, only more
 // work for the graphics card (a 4K or Retina screen would otherwise draw three to four times the pixels for nothing).
-const pickDpr = () => (SHOT ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 2, Math.max(0.75, 1560 / innerHeight)));
+const pickDpr = () => (SHOT ? Math.min(devicePixelRatio, LITE ? 1 : 2) : LITE ? Math.min(devicePixelRatio, 1) : Math.min(devicePixelRatio, 2, Math.max(0.75, 1560 / innerHeight)));
 let DPR = pickDpr();
 const MAX_FOV = 67;                                   // the seat render covers 72°, so every screen shape stays inside it
 const B = (a) => new THREE.Vector3(a[0], a[2], -a[1]); // Blender (x, y, z-up) -> three (x, y-up, z)
@@ -314,7 +320,7 @@ const film = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), filmMat); film.frustu
 const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });   // the room still hides what is behind it
 const films = {};
 function loadFilm() {
-  if (films.in || params.has('nofilm')) return;
+  if (LITE || REDUCED_MOTION || films.in || params.has('nofilm')) return;
   for (const dir of ['in', 'out']) {
     const v = document.createElement('video');
     v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.crossOrigin = 'anonymous';
@@ -749,6 +755,7 @@ function siteUrl(target) {
   if (target) { u.searchParams.set('open', target.id); if (target.args && target.args.shuffle) u.searchParams.set('shuffle', '1'); }
   else u.searchParams.set('desktop', '1');
   u.searchParams.set('room', '1');
+  if (LITE) u.searchParams.set('lite', '1');
   return u.pathname + u.search;
 }
 function tellSite(target) {
@@ -791,16 +798,17 @@ function enter(fast, target) {
   camera.up.copy(UP); setFov(p.fov); camera.position.copy(p.pos); camera.lookAt(p.look); camera.updateMatrixWorld(); placeCrt();
   camera.up.copy(su); setFov(sf); camera.position.copy(sp); camera.quaternion.copy(sq); camera.updateMatrixWorld();
   ensureIframe(target);
-  const f = ZF ? null : startFilm('in', fast ? 2.4 : 1);
-  zoom = { t0: performance.now(), dur: fast ? 800 : 2000, from: f ? camPos0.clone() : camera.position.clone(), fromLook: lookTarget.clone(), to: p.pos, toLook: p.look, upFrom: camUp.clone(), upTo: UP, fovFrom: roomFov(), fovTo: p.fov, dir: 'in', film: f };
+  const f = (ZF || LITE || REDUCED_MOTION) ? null : startFilm('in', fast ? 2.4 : 1);
+  const zoomDur = REDUCED_MOTION ? 220 : (fast || LITE) ? 750 : 2000;
+  zoom = { t0: performance.now(), dur: zoomDur, from: f ? camPos0.clone() : camera.position.clone(), fromLook: lookTarget.clone(), to: p.pos, toLook: p.look, upFrom: camUp.clone(), upTo: UP, fovFrom: roomFov(), fovTo: p.fov, dir: 'in', film: f };
   everZoomed = true; hit('update');
   kick();
 }
 function leave() {
   if (zoom || !zoomed) return;
   zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0;
-  const f = ZF ? null : startFilm('out', 1.3);
-  zoom = { t0: performance.now(), dur: 1500, from: camera.position.clone(), fromLook: screenCenter.clone(), to: camPos0.clone(), toLook: lookTarget.clone(), upFrom: UP, upTo: camUp.clone(), fovFrom: camera.fov, fovTo: roomFov(), dir: 'out', film: f };
+  const f = (ZF || LITE || REDUCED_MOTION) ? null : startFilm('out', 1.3);
+  zoom = { t0: performance.now(), dur: REDUCED_MOTION ? 220 : LITE ? 650 : 1500, from: camera.position.clone(), fromLook: screenCenter.clone(), to: camPos0.clone(), toLook: lookTarget.clone(), upFrom: UP, upTo: camUp.clone(), fovFrom: camera.fov, fovTo: roomFov(), dir: 'out', film: f };
   kick();
 }
 addEventListener('pointermove', (e) => {
@@ -867,11 +875,27 @@ addEventListener('resize', () => {
   else if (zoom) { zoom.fovTo = zoom.dir === 'in' ? parkPose().fov : roomFov(); }
   kick();
 });
-// the close-up render streams in behind the scenes; the zoom uses it as soon as it is there
-loadTex('/room/projB.jpg').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
-setTimeout(loadOff, 4000);
-setTimeout(loadFilm, 1200);
-window.__kzRoom = { get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
+const liteBtn = document.getElementById('lite-btn');
+if (liteBtn) {
+  const syncLiteBtn = () => {
+    liteBtn.textContent = LITE ? '⚡ Lite: ON' : '⚡ Lite: OFF';
+    liteBtn.classList.toggle('on', LITE);
+  };
+  syncLiteBtn();
+  liteBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setLitePreference(!LITE);
+    const u = new URL(location.href);
+    u.searchParams.delete('lite');
+    location.href = u.toString();
+  });
+}
+
+// the close-up render streams in behind the scenes; Lite mode loads it only when needed
+if (!LITE) loadTex('/room/projB.jpg').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
+if (!LITE) setTimeout(loadOff, 4000);
+if (!LITE) setTimeout(loadFilm, 1200);
+window.__kzRoom = { get lite() { return LITE; }, get liteReason() { return LITE_STATE.reason; }, get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
 
 // ---------------------------------------------------------------- who came by (no cookies, no IP kept): shown on the admin page
 const sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -964,7 +988,8 @@ function frame(now) {
       } else { camera.up.copy(camUp); setFov(roomFov()); }
     }
   } else if (!zoomed) {
-    par.set((Math.sin(t * 0.21) * 0.010 + mouse.x * 0.028) * parScaleX, Math.sin(t * 0.17 + 1.3) * 0.007 + mouse.y * 0.016, 0);
+    if (REDUCED_MOTION) par.set(0, 0, 0);
+    else par.set((Math.sin(t * 0.21) * 0.010 + mouse.x * 0.028) * parScaleX, Math.sin(t * 0.17 + 1.3) * 0.007 + mouse.y * 0.016, 0);
     camera.position.copy(camPos0).add(par); camera.lookAt(lookTarget);
   }
   const live = zoomed && !zoom && crt.classList.contains('on');
@@ -972,9 +997,11 @@ function frame(now) {
   lipCur += ((live ? 1 : 0) - lipCur) * Math.min(1, dt * 7);                // and so does the lit rim around the glass
   if (live && now - revealAt > 560) lipCur = 1; else if (!live && lipCur < 0.004) lipCur = 0;
   roomMat.uniforms.uLip.value = lipCur;
-  composer.render();
+  if (LITE) renderer.render(scene, camera);
+  else composer.render();
   if (firstFrame) { firstFrame = false; poster.classList.add('gone'); document.getElementById('loadbar').classList.add('gone'); window.__ready = true; hit('open'); }
   if (live && now - revealAt > 700) { running = false; return; }
+  if (LITE && !SHOT && !zoom && !zoomed && bootT > 4.2 && now - lastInput > 1800 && Math.abs(lampTarget - lampCur) < 0.003) { running = false; return; }
   requestAnimationFrame(frame);
 }
 kick();

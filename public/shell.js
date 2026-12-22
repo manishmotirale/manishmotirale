@@ -102,6 +102,7 @@ export function createShell(stage, wm) {
     const alias = { cv: 'resume', 'my resume': 'resume', work: 'projects', portfolio: 'projects', 'my projects': 'projects', youtube: 'music', yt: 'music', playlist: 'music', play: 'games',
                     email: 'contact', mail: 'contact', sign: 'guestbook', me: 'about', manish: 'about', bin: 'recycle', draw: 'paint', notes: 'notepad' };
     const id = alias[x] || x;
+    if (x === 'lite' || x === 'lite mode') { if (stage.toggleLite) stage.toggleLite(); return true; }
     if (x === 'helper' || x === 'assistant' || x === 'ask') { desktopHelper.open('who'); return true; }
     if (x === 'tour' || x === '30s' || x === 'guided tour') { desktopTour.start(); return true; }
     if (x === 'hire' || x === 'hire me' || x === 'hire manish') { openApp('contact'); setTimeout(() => balloon('Excellent choice', 'The form is open. Say hello to Manish Aadhar Motirale.'), 500); return true; }
@@ -515,6 +516,16 @@ export function createShell(stage, wm) {
     item(right, 'guestbook', 'Guestbook', undefined, false, 'notepad');
     right.appendChild(h('div', 'sm-sep'));
     item(right, 'recycle', 'Recycle Bin');
+    if (stage.toggleLite) {
+      const lb = h('button', 'sm-item');
+      lb.type = 'button'; lb.setAttribute('role', 'menuitem');
+      lb.appendChild(stage.icon('fx', 24));
+      const lt = h('span', 'sm-text');
+      lt.appendChild(h('span', 'sm-label', stage.lite ? 'Lite Mode: ON' : 'Lite Mode: OFF'));
+      lb.appendChild(lt);
+      lb.addEventListener('click', () => { closeStart(); stage.toggleLite(); });
+      right.appendChild(lb);
+    }
     item(right, 'run', 'Run...', undefined, false, 'folder');
     right.querySelectorAll('.sm-item:not(.has-sub)').forEach((b) => b.addEventListener('pointerenter', () => closeMenus(0)));
     const [lo, to] = el.querySelectorAll('.sm-off span');
