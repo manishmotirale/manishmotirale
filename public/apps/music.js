@@ -1,9 +1,9 @@
-// My Music: XP-styled music player powered by the official YouTube IFrame Player API.
-// - Visible player (>= 200x200 px at all times)
-// - Play / Pause / Previous / Next / Mute / Volume (0-100)
-// - Starts ONLY on explicit user click (autoplay: 0, cues playlist without starting audio)
-// - Automatically skips videos whose owners block embedded playback (codes 101 / 150 / 100 / 2 / 5)
-// - Zero login, cookies, or API secrets.
+// My Music: XP-styled YouTube Music player powered by:
+//  - `ytmusic-api` (via /api/youtube, unauthenticated, zero cookies/passwords) for playlist tracks,
+//    durations, song search, lyrics, and Up Next suggestions
+//  - Official YouTube IFrame Player API for visible playback (>= 200x200 px)
+//    - Starts ONLY on explicit user click (autoplay: 0)
+//    - Automatically skips videos whose owners block embedded playback (codes 101 / 150 / 100 / 2 / 5)
 
 import { h, setupRoot, menubar, statusbar, msgbox, iconSVG } from './projects.kit.js';
 
@@ -57,8 +57,8 @@ export default {
   id: 'music',
   title: 'My Music',
   icon: 'music',
-  size: [760, 520],
-  minSize: [420, 400],
+  size: [800, 540],
+  minSize: [460, 420],
   single: true,
   resizable: true,
   mount(root, ctx) {
@@ -68,17 +68,25 @@ export default {
     let alive = true;
     let player = null;
     let playerReady = false;
-    let userStarted = false; // Strictly false until the user explicitly clicks Play, a track, or the YT player
+    let userStarted = false; // Strictly false until explicit user click
     let isPlaying = false;
     let isMuted = false;
     let volume = 80;
     let playlistId = DEFAULT_PLAYLIST_ID;
     let playlistUrl = DEFAULT_PLAYLIST_URL;
     let playlistTitle = '2026 Recap — YouTube Music';
-    let tracks = []; // [{ videoId, title, author, duration }]
+    let dataSource = 'ytmusic-api';
+    let activeTab = 'playlist'; // 'playlist' | 'search' | 'lyrics' | 'upnext'
+    let playlistTracks = [];
+    let searchTracks = [];
+    let upNextTracks = [];
+    let activeList = [];
     const blockedIds = new Set();
     let currentIdx = 0;
+    let currentTrack = null;
     let consecutiveSkips = 0;
+    const lyricsCache = new Map();
+    const upNextCache = new Map();
 
     // ---- Menu bar
     const menus = menubar([
@@ -101,6 +109,15 @@ export default {
         ],
       },
       {
+        label: '&View',
+        items: [
+          { label: '&Playlist', checked: () => activeTab === 'playlist', action: () => setTab('playlist') },
+          { label: '&Search Songs', checked: () => activeTab === 'search', action: () => setTab('search') },
+          { label: '&Lyrics', checked: () => activeTab === 'lyrics', action: () => setTab('lyrics') },
+          { label: '&Up Next', checked: () => activeTab === 'upnext', action: () => setTab('upnext') },
+        ],
+      },
+      {
         label: '&Help',
         items: [
           {
@@ -111,8 +128,8 @@ export default {
                 icon: 'info32',
                 text:
                   'My Music — Manish XP Edition\n\n' +
-                  'Streams Manish Aadhar Motirale\'s YouTube Music playlist via the official YouTube IFrame Player API.\n' +
-                  'Playback starts only on click, and tracks blocking embed playback are skipped automatically.',
+                  'Metadata, search, lyrics, and Up Next queue powered by ytmusic-api (unauthenticated, no cookies or login).\n' +
+                  'Video playback runs via the official YouTube IFrame Player API (>= 200x200 px, click to play, skips blocked embeds).',
               }),
           },
         ],
@@ -176,37 +193,62 @@ export default {
       controls,
     );
 
-    // ---- Right pane: Playlist header + scrollable track table
+    // ---- Right pane: Header + XP Tabs (Playlist | Search | Lyrics | Up Next)
     const plHeadTitle = h('div', { class: 'ym-pl-title', text: playlistTitle });
-    const plHeadMeta = h('div', { class: 'ym-pl-meta', text: 'Manish Aadhar Motirale · YouTube IFrame Player API' });
-    const openExtBtn = h(
-      'a',
-      {
-        class: 'xp-btn ym-ext',
-        href: playlistUrl,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        text: 'Open Playlist ↗',
-      },
+    const plHeadMeta = h('div', { class: 'ym-pl-meta', text: 'Manish Aadhar Motirale · ytmusic-api + YouTube IFrame API' });
+    const openExtBtn = h('a', {
+      class: 'xp-btn ym-ext',
+      href: playlistUrl,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      text: 'Open Playlist ↗',
+    });
+
+    const mkTab = (id, label) => {
+      const b = h('button', { type: 'button', class: 'ym-tab', dataset: { tab: id }, text: label });
+      b.addEventListener('click', () => setTab(id));
+      return b;
+    };
+    const tabsBar = h(
+      'div',
+      { class: 'ym-tabs', role: 'tablist' },
+      mkTab('playlist', 'Playlist'),
+      mkTab('search', 'Search'),
+      mkTab('lyrics', 'Lyrics'),
+      mkTab('upnext', 'Up Next'),
     );
+
+    const searchInput = h('input', {
+      type: 'search',
+      class: 'xp-input ym-search-in',
+      placeholder: 'Search YouTube Music songs…',
+      'aria-label': 'Search YouTube Music songs',
+      maxlength: '100',
+    });
+    const searchBtn = h('button', { type: 'submit', class: 'xp-btn default', text: 'Search' });
+    const searchBar = h('form', { class: 'ym-search-bar', hidden: true }, searchInput, searchBtn);
+
     const trackListEl = h('ol', { class: 'ym-list xp-scroll', tabindex: '0', 'aria-label': 'Playlist tracks' });
+    const lyricsBox = h('div', { class: 'ym-lyrics xp-scroll', hidden: true, 'aria-live': 'polite' });
 
     const rightPane = h(
       'section',
       { class: 'ym-right' },
       h('div', { class: 'ym-pl-head' }, h('div', { class: 'ym-pl-headings' }, plHeadTitle, plHeadMeta), openExtBtn),
+      tabsBar,
+      searchBar,
       trackListEl,
+      lyricsBox,
     );
 
     const body = h('div', { class: 'ym-body' }, leftPane, rightPane);
     const status = statusbar([
       { text: 'Ready — playback starts only when you click Play', flex: true },
-      { text: 'YouTube IFrame API', width: 136 },
+      { text: 'ytmusic-api · Public', width: 148 },
     ]);
 
     root.append(menus, body, status);
 
-    // ---- UI sync helpers
     function syncButtons() {
       const lbl = btnPlay.querySelector('.ym-play-lbl');
       const ico = btnPlay.querySelector('.ym-play-ico');
@@ -220,7 +262,7 @@ export default {
     }
 
     function updateNowPlayingFromState() {
-      const t = tracks[currentIdx];
+      const t = currentTrack || activeList[currentIdx];
       let ytData = null;
       try {
         if (player && typeof player.getVideoData === 'function') ytData = player.getVideoData();
@@ -233,33 +275,22 @@ export default {
     }
 
     function highlightActiveRow() {
+      const curId = currentTrack ? currentTrack.videoId : activeList[currentIdx]?.videoId;
       const rows = trackListEl.querySelectorAll('.ym-row');
-      rows.forEach((r, idx) => {
-        const active = idx === currentIdx;
-        r.classList.toggle('active', active);
-        const blocked = tracks[idx] && blockedIds.has(tracks[idx].videoId);
-        r.classList.toggle('blocked', !!blocked);
+      rows.forEach((r) => {
+        const vid = r.dataset.vid;
+        r.classList.toggle('active', !!curId && vid === curId);
+        r.classList.toggle('blocked', !!vid && blockedIds.has(vid));
       });
     }
 
-    function renderTrackList() {
+    function renderList(list, emptyMsg, sourceTag) {
       trackListEl.textContent = '';
-      plHeadTitle.textContent = playlistTitle;
-      openExtBtn.href = playlistUrl;
-
-      if (!tracks.length) {
-        trackListEl.append(
-          h(
-            'li',
-            { class: 'ym-empty' },
-            'Playlist loaded directly in the YouTube player on the left. Use Play, Next, or the player controls.',
-          ),
-        );
+      if (!list || !list.length) {
+        trackListEl.append(h('li', { class: 'ym-empty', text: emptyMsg }));
         return;
       }
-
-      plHeadMeta.textContent = `Manish Aadhar Motirale · ${tracks.length} tracks`;
-      tracks.forEach((tr, idx) => {
+      list.forEach((tr, idx) => {
         const num = h('span', { class: 'ym-num', text: String(idx + 1).padStart(2, '0') });
         const ttl = h('span', { class: 'ym-tr-title', text: tr.title || `Track ${idx + 1}` });
         const art = h('span', { class: 'ym-tr-art', text: tr.author || '' });
@@ -267,18 +298,23 @@ export default {
         const li = h(
           'li',
           {
-            class: 'ym-row' + (idx === currentIdx ? ' active' : '') + (blockedIds.has(tr.videoId) ? ' blocked' : ''),
+            class:
+              'ym-row' +
+              (currentTrack && currentTrack.videoId === tr.videoId ? ' active' : '') +
+              (blockedIds.has(tr.videoId) ? ' blocked' : ''),
             role: 'button',
             tabindex: '0',
+            dataset: { vid: tr.videoId },
           },
           num,
           h('div', { class: 'ym-tr-main' }, ttl, art),
           dur,
         );
         const pick = () => {
+          activeList = list;
+          currentIdx = idx;
           if (blockedIds.has(tr.videoId)) {
             status.set(0, 'That video blocks embedded playback — picking next playable track…');
-            currentIdx = idx;
             stepTrack(1, true);
             return;
           }
@@ -295,21 +331,146 @@ export default {
         });
         trackListEl.append(li);
       });
+      if (sourceTag) status.set(1, sourceTag);
     }
 
-    // ---- Playback control (never autoplays unless userStarted === true)
+    function renderPlaylistTab() {
+      plHeadTitle.textContent = playlistTitle;
+      plHeadMeta.textContent = `Manish Aadhar Motirale · ${playlistTracks.length} tracks · ${dataSource}`;
+      openExtBtn.href = playlistUrl;
+      renderList(
+        playlistTracks,
+        'Playlist loaded directly in the YouTube player on the left. Use Play, Next, or the player controls.',
+        `${dataSource} · Public`,
+      );
+    }
+
+    async function runSearch(query) {
+      const q = String(query || '').trim();
+      if (!q) {
+        renderList([], 'Type a song or artist name above to search YouTube Music via ytmusic-api.');
+        return;
+      }
+      renderList([], `Searching YouTube Music for "${q}"…`);
+      try {
+        const r = await fetch(`/api/youtube?q=${encodeURIComponent(q)}`, {
+          headers: { Accept: 'application/json' },
+        });
+        const data = await r.json();
+        if (!alive || activeTab !== 'search') return;
+        searchTracks = Array.isArray(data.tracks) ? data.tracks : [];
+        renderList(
+          searchTracks,
+          `No songs matched "${q}".`,
+          `ytmusic-api · ${searchTracks.length} results`,
+        );
+      } catch (_) {
+        if (!alive || activeTab !== 'search') return;
+        renderList([], 'Search unavailable right now. Please try again.');
+      }
+    }
+
+    async function loadLyricsForCurrent() {
+      const tr = currentTrack || activeList[0];
+      if (!tr || !tr.videoId) {
+        lyricsBox.textContent = 'Play or select a track to load lyrics from YouTube Music.';
+        return;
+      }
+      if (lyricsCache.has(tr.videoId)) {
+        paintLyrics(tr, lyricsCache.get(tr.videoId));
+        return;
+      }
+      lyricsBox.textContent = `Loading lyrics for "${tr.title}"…`;
+      try {
+        const r = await fetch(`/api/youtube?lyrics=${encodeURIComponent(tr.videoId)}`);
+        const data = await r.json();
+        if (!alive || activeTab !== 'lyrics') return;
+        const lines = Array.isArray(data.lines) ? data.lines : null;
+        lyricsCache.set(tr.videoId, lines);
+        paintLyrics(tr, lines);
+      } catch (_) {
+        if (!alive || activeTab !== 'lyrics') return;
+        lyricsBox.textContent = 'Lyrics could not be loaded right now.';
+      }
+    }
+
+    function paintLyrics(tr, lines) {
+      lyricsBox.textContent = '';
+      lyricsBox.append(h('div', { class: 'ym-lyr-head', text: `${tr.title}${tr.author ? ' — ' + tr.author : ''}` }));
+      if (!lines || !lines.length) {
+        lyricsBox.append(h('p', { class: 'ym-empty', text: 'No public lyrics available for this track on YouTube Music.' }));
+        return;
+      }
+      lyricsBox.append(h('pre', { class: 'ym-lyr-text', text: lines.join('\n') }));
+    }
+
+    async function loadUpNextForCurrent() {
+      const tr = currentTrack || activeList[0];
+      if (!tr || !tr.videoId) {
+        renderList([], 'Select a track first to load Up Next recommendations.');
+        return;
+      }
+      if (upNextCache.has(tr.videoId)) {
+        upNextTracks = upNextCache.get(tr.videoId);
+        renderList(upNextTracks, 'No Up Next tracks found.', 'ytmusic-api · Up Next');
+        return;
+      }
+      renderList([], `Fetching Up Next after "${tr.title}"…`);
+      try {
+        const r = await fetch(`/api/youtube?upnext=${encodeURIComponent(tr.videoId)}`);
+        const data = await r.json();
+        if (!alive || activeTab !== 'upnext') return;
+        upNextTracks = Array.isArray(data.tracks) ? data.tracks : [];
+        upNextCache.set(tr.videoId, upNextTracks);
+        renderList(upNextTracks, 'No Up Next tracks returned for this item.', 'ytmusic-api · Up Next');
+      } catch (_) {
+        if (!alive || activeTab !== 'upnext') return;
+        renderList([], 'Up Next unavailable right now.');
+      }
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      tabsBar.querySelectorAll('.ym-tab').forEach((b) => {
+        const on = b.dataset.tab === tab;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      searchBar.hidden = tab !== 'search';
+      lyricsBox.hidden = tab !== 'lyrics';
+      trackListEl.hidden = tab === 'lyrics';
+
+      if (tab === 'playlist') {
+        activeList = playlistTracks;
+        renderPlaylistTab();
+      } else if (tab === 'search') {
+        renderList(
+          searchTracks,
+          'Type a song or artist name above to search YouTube Music via ytmusic-api.',
+          'ytmusic-api · Search',
+        );
+        setTimeout(() => searchInput.focus({ preventScroll: true }), 40);
+      } else if (tab === 'lyrics') {
+        loadLyricsForCurrent();
+      } else if (tab === 'upnext') {
+        loadUpNextForCurrent();
+      }
+    }
+
     function playIndex(idx, shouldPlay) {
-      if (!tracks.length) {
+      if (!activeList.length) {
         if (!player || !playerReady) return;
         try {
           if (shouldPlay) player.playVideo();
         } catch (_) {}
         return;
       }
-      currentIdx = ((idx % tracks.length) + tracks.length) % tracks.length;
-      const tr = tracks[currentIdx];
+      currentIdx = ((idx % activeList.length) + activeList.length) % activeList.length;
+      const tr = activeList[currentIdx];
+      currentTrack = tr;
       updateNowPlayingFromState();
-      const rowEl = trackListEl.children[currentIdx];
+      if (activeTab === 'lyrics') loadLyricsForCurrent();
+      const rowEl = trackListEl.querySelector(`.ym-row[data-vid="${tr.videoId}"]`);
       if (rowEl && rowEl.scrollIntoView) {
         try { rowEl.scrollIntoView({ block: 'nearest' }); } catch (_) {}
       }
@@ -337,8 +498,10 @@ export default {
         if (st === 1 || st === 3) {
           player.pauseVideo();
         } else if (st === 5 || st === -1) {
-          if (tracks.length && tracks[currentIdx]) {
-            player.loadVideoById(tracks[currentIdx].videoId);
+          const target = currentTrack || activeList[currentIdx];
+          if (target) {
+            currentTrack = target;
+            player.loadVideoById(target.videoId);
           } else {
             player.playVideo();
           }
@@ -353,11 +516,11 @@ export default {
         userStarted = true;
         consecutiveSkips = 0;
       }
-      if (tracks.length > 0) {
+      if (activeList.length > 0) {
         let next = currentIdx;
-        for (let tries = 0; tries < tracks.length; tries++) {
-          next = ((next + delta) % tracks.length + tracks.length) % tracks.length;
-          if (!blockedIds.has(tracks[next].videoId)) break;
+        for (let tries = 0; tries < activeList.length; tries++) {
+          next = ((next + delta) % activeList.length + activeList.length) % activeList.length;
+          if (!blockedIds.has(activeList[next].videoId)) break;
         }
         playIndex(next, userStarted);
       } else if (player && playerReady) {
@@ -369,12 +532,10 @@ export default {
     }
 
     function handleEmbedOrPlaybackError(code) {
-      // YouTube IFrame API error codes:
-      // 2 = invalid param, 5 = HTML5 error, 100 = removed/private, 101 & 150 = owner blocks embedded playback
-      const cur = tracks[currentIdx];
+      const cur = currentTrack || activeList[currentIdx];
       if (cur) {
         blockedIds.add(cur.videoId);
-        const rowEl = trackListEl.children[currentIdx];
+        const rowEl = trackListEl.querySelector(`.ym-row[data-vid="${cur.videoId}"]`);
         if (rowEl) {
           rowEl.classList.add('blocked');
           const d = rowEl.querySelector('.ym-tr-dur');
@@ -382,7 +543,7 @@ export default {
         }
       }
       consecutiveSkips++;
-      const maxTries = Math.max(8, tracks.length || 12);
+      const maxTries = Math.max(8, activeList.length || 12);
       if (consecutiveSkips >= maxTries) {
         isPlaying = false;
         syncButtons();
@@ -431,7 +592,10 @@ export default {
       syncButtons();
     }
 
-    // ---- Wire transport controls
+    bag.on(searchBar, 'submit', (e) => {
+      e.preventDefault();
+      runSearch(searchInput.value);
+    });
     bag.on(btnPlay, 'click', () => togglePlay());
     bag.on(btnPrev, 'click', () => stepTrack(-1, true));
     bag.on(btnNext, 'click', () => stepTrack(1, true));
@@ -454,7 +618,6 @@ export default {
       }
     });
 
-    // ---- Bootstrap playlist metadata + official YT.Player
     async function init() {
       try {
         const site = await ctx.site;
@@ -466,7 +629,6 @@ export default {
       } catch (_) {}
       if (!alive) return;
 
-      // Fetch public track titles (no login, no cookies) so user sees the full playlist & can click any track
       try {
         const r = await fetch(`/api/youtube?list=${encodeURIComponent(playlistId)}`, {
           headers: { Accept: 'application/json' },
@@ -474,27 +636,30 @@ export default {
         if (r.ok) {
           const data = await r.json();
           if (data && Array.isArray(data.tracks) && data.tracks.length > 0) {
-            tracks = data.tracks;
+            playlistTracks = data.tracks;
+            activeList = playlistTracks;
+            currentTrack = playlistTracks[0];
             if (data.title) playlistTitle = data.title;
+            if (data.source) dataSource = data.source;
           }
         }
       } catch (_) {}
       if (!alive) return;
 
-      renderTrackList();
+      setTab('playlist');
       updateNowPlayingFromState();
 
       try {
         const YT = await loadYouTubeIframeAPI();
         if (!alive) return;
 
-        const firstVideoId = tracks[0]?.videoId;
+        const firstVideoId = playlistTracks[0]?.videoId;
         const playerConfig = {
           width: '100%',
           height: '100%',
           host: 'https://www.youtube.com',
           playerVars: {
-            autoplay: 0, // Strictly never autoplay on mount
+            autoplay: 0,
             controls: 1,
             rel: 0,
             playsinline: 1,
@@ -519,21 +684,18 @@ export default {
             },
             onStateChange: (ev) => {
               if (!alive) return;
-              // YT.PlayerState: ENDED=0, PLAYING=1, PAUSED=2, BUFFERING=3, CUED=5
               if (ev.data === 1) {
-                userStarted = true; // User may have clicked directly inside the visible YouTube iframe
+                userStarted = true;
                 isPlaying = true;
                 consecutiveSkips = 0;
                 updateNowPlayingFromState();
                 syncButtons();
-                const cur = tracks[currentIdx];
-                if (cur) status.set(0, `Playing: ${cur.title}`);
+                if (currentTrack) status.set(0, `Playing: ${currentTrack.title}`);
               } else if (ev.data === 2) {
                 isPlaying = false;
                 syncButtons();
                 status.set(0, 'Paused');
               } else if (ev.data === 0) {
-                // Advance to next playable track automatically when current track finishes
                 if (userStarted) stepTrack(1, false);
               } else if (ev.data === 5) {
                 isPlaying = false;
