@@ -4,6 +4,7 @@ import { APPS } from './apps/index.js';
 import { iconCanvas } from './lib/icons.js';
 import { paintLogo, paintAvatar } from './lib/boot.js';
 import { createGuidedTour } from './lib/tour.js';
+import { createDesktopHelper } from './lib/helper.js';
 
 const params = new URLSearchParams(location.search);
 const store = {
@@ -31,6 +32,12 @@ export function createShell(stage, wm) {
       else if (step.kind === 'project') openApp('browser', { projectId: step.projectId });
       else if (step.kind === 'resume') openApp('resume');
     },
+  });
+
+  const desktopHelper = createDesktopHelper({
+    sitePromise: stage.site(),
+    openApp: (id, args) => openApp(id, args),
+    startTour: () => desktopTour.start(),
   });
 
   // ================================================================== core programs
@@ -95,6 +102,7 @@ export function createShell(stage, wm) {
     const alias = { cv: 'resume', 'my resume': 'resume', work: 'projects', portfolio: 'projects', 'my projects': 'projects', youtube: 'music', yt: 'music', playlist: 'music', play: 'games',
                     email: 'contact', mail: 'contact', sign: 'guestbook', me: 'about', manish: 'about', bin: 'recycle', draw: 'paint', notes: 'notepad' };
     const id = alias[x] || x;
+    if (x === 'helper' || x === 'assistant' || x === 'ask') { desktopHelper.open('who'); return true; }
     if (x === 'tour' || x === '30s' || x === 'guided tour') { desktopTour.start(); return true; }
     if (x === 'hire' || x === 'hire me' || x === 'hire manish') { openApp('contact'); setTimeout(() => balloon('Excellent choice', 'The form is open. Say hello to Manish Aadhar Motirale.'), 500); return true; }
     if (x === 'github') { window.open('https://github.com/manishmotirale', '_blank', 'noopener'); return true; }
@@ -481,6 +489,13 @@ export function createShell(stage, wm) {
       tb.appendChild(tt);
       tb.addEventListener('click', () => { closeStart(); desktopTour.start(); });
       right.appendChild(tb);
+      const hb = h('button', 'sm-item');
+      hb.type = 'button'; hb.setAttribute('role', 'menuitem');
+      hb.appendChild(stage.icon('about', 24));
+      const ht = h('span', 'sm-text'); ht.appendChild(h('span', 'sm-label', 'Portfolio Helper'));
+      hb.appendChild(ht);
+      hb.addEventListener('click', () => { closeStart(); desktopHelper.open('who'); });
+      right.appendChild(hb);
     }
     const g = item(right, 'games', 'Games');
     g.classList.add('has-sub');
@@ -691,6 +706,7 @@ export function createShell(stage, wm) {
     desktopOn = true;
     bar.classList.add('on');
     document.documentElement.classList.add('kz-desktop');
+    desktopHelper.showDock();
     if (!deep) {
       const welcome = () => { if (desktopOn && store.get('mm.welcome', '1') !== '0' && !wm.list().some((w) => w.id === 'welcome')) wm.openInternal('welcome', { silent: true }); };
       // A project chosen on the admin page ("When the computer starts") opens by itself the first time the desktop
@@ -713,6 +729,8 @@ export function createShell(stage, wm) {
   }
   function leaveDesktop() {
     desktopOn = false;
+    desktopTour.stop();
+    desktopHelper.hideDock();
     closeStart(); closeMenus(0); closePopups(); closeBalloon();
     wm.closeAll();
     bar.classList.remove('on');
