@@ -125,7 +125,43 @@
   #lb .nav { display: flex; gap: 8px; align-items: center; }
   #lb .btn { position: static; }
   #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 7; transition: opacity .45s ease; }
-  body.shot .btn, body.shot #hint, body.shot #note, body.shot #loadbar, body.shot #poster, body.shot #eggs { display: none !important; }
+  /* in-room YouTube Music radio dock (boombox / headphones) — hidden until clicked, keeps visible >=200x200 YT frame while open in room */
+  .rr-dock { position: fixed; right: 18px; bottom: 54px; width: 248px; z-index: 6; display: flex; flex-direction: column; gap: 7px; padding: 8px; box-sizing: border-box;
+             border-radius: 7px; background: rgba(20, 12, 6, .92); border: 1px solid rgba(255, 214, 156, .34); box-shadow: 0 14px 40px rgba(0, 0, 0, .58);
+             color: #fff3de; font-family: Tahoma, Verdana, sans-serif; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px);
+             transition: opacity .22s ease, transform .22s ease, visibility .22s ease; }
+  .rr-dock.on { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+  /* while zooming into or inside the CRT desktop, keep the iframe behind the canvas silently if playing (ducked) without overlaying the desktop */
+  body.zooming .rr-dock.on, body.zoomed .rr-dock.on { opacity: 0 !important; pointer-events: none !important; visibility: visible; z-index: -1; transition: none; }
+  .rr-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #f6cfa0; }
+  .rr-brand { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .rr-head-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: bold; }
+  .rr-led { width: 7px; height: 7px; border-radius: 50%; background: #8a6b48; flex-shrink: 0; }
+  .rr-dock.playing .rr-led { background: #36e06f; box-shadow: 0 0 8px #36e06f; animation: rrPulse 1.6s ease-in-out infinite; }
+  @keyframes rrPulse { 50% { opacity: .5; } }
+  body.reduced-motion .rr-dock.playing .rr-led { animation: none; }
+  .rr-head-acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .rr-icon-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 3px;
+                 font-size: 11px; color: #fff3de; opacity: .78; border: 1px solid transparent; }
+  .rr-icon-btn:hover { opacity: 1; border-color: rgba(255, 214, 156, .35); background: rgba(255, 255, 255, .08); }
+  .rr-frame { width: 230px; height: 200px; min-width: 200px; min-height: 200px; border-radius: 4px; overflow: hidden; background: #000; border: 1px solid rgba(255, 214, 156, .22); align-self: center; }
+  .rr-frame iframe, .rr-yt-slot { width: 100% !important; height: 100% !important; min-width: 200px; min-height: 200px; border: 0; display: block; }
+  .rr-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rr-title { font-size: 12px; font-weight: bold; color: #fff7ea; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rr-sub { font-size: 10.5px; color: #d8bea0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rr-status { font-size: 10px; color: #e8a75d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rr-ctls { display: flex; flex-direction: column; gap: 5px; }
+  .rr-btns { display: grid; grid-template-columns: 1fr 1.35fr 1fr 1fr; gap: 4px; }
+  .rr-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; height: 25px; border-radius: 4px; font-size: 11px;
+            color: #fff6e6; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 214, 156, .28); }
+  .rr-btn:hover { background: rgba(255, 214, 156, .22); }
+  .rr-btn.rr-play { background: rgba(224, 149, 56, .88); border-color: rgba(255, 224, 178, .65); color: #1b0f05; font-weight: bold; }
+  .rr-btn.rr-play:hover { background: #f2aa4c; }
+  .rr-vol-row { display: flex; align-items: center; gap: 6px; }
+  .rr-vol-row .rr-btn { width: 28px; flex-shrink: 0; }
+  .rr-vol { flex: 1; accent-color: #e8a75d; cursor: pointer; height: 14px; }
+  @media (max-width: 640px) { .rr-dock { right: 10px; bottom: 88px; } }
+  body.shot .btn, body.shot #hint, body.shot #note, body.shot #loadbar, body.shot #poster, body.shot #eggs, body.shot #radio-dock { display: none !important; }
 </style>
 <script type="importmap">
 { "imports": {

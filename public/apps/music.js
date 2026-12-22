@@ -12,6 +12,38 @@ export const DEFAULT_PLAYLIST_URL =
 export const DEFAULT_PLAYLIST_ID = 'LRYRIztqYw5RgIIlYbYWArebOTp2Hl_wbUH1w';
 
 const YT_API_SRC = 'https://www.youtube.com/iframe_api';
+const BLOCKED_STORE_KEY = 'mm.blockedYt';
+const RADIO_STATE_KEY = 'mm.radioState';
+
+function readBlockedSet() {
+  try {
+    const arr = JSON.parse(sessionStorage.getItem(BLOCKED_STORE_KEY) || '[]');
+    if (Array.isArray(arr)) return new Set(arr.filter((x) => typeof x === 'string'));
+  } catch (_) {}
+  return new Set();
+}
+
+function writeBlockedSet(set) {
+  try {
+    sessionStorage.setItem(BLOCKED_STORE_KEY, JSON.stringify([...set].slice(-200)));
+  } catch (_) {}
+}
+
+function consumeRadioHandoff() {
+  try {
+    const raw = sessionStorage.getItem(RADIO_STATE_KEY);
+    if (!raw) return null;
+    const st = JSON.parse(raw);
+    if (!st || typeof st !== 'object') return null;
+    if (Date.now() - Number(st.ts || 0) > 15 * 60 * 1000) return null;
+    if (!st.handoff && !st.active) return null;
+    // Clear active/handoff flags so a later fresh reload starts cued & silent
+    sessionStorage.setItem(RADIO_STATE_KEY, JSON.stringify({ ...st, active: false, handoff: false }));
+    return st;
+  } catch (_) {
+    return null;
+  }
+}
 
 export function parseYouTubePlaylistId(raw) {
   if (!raw || typeof raw !== 'string') return DEFAULT_PLAYLIST_ID;
@@ -81,7 +113,14 @@ export default {
     let searchTracks = [];
     let upNextTracks = [];
     let activeList = [];
-    const blockedIds = new Set();
+    const blockedIds = readBlockedSet();
+    let handoffState = consumeRadioHandoff();
+    if (handoffState) {
+      if (Array.isArray(handoffState.blockedIds)) handoffState.blockedIds.forEach((id) => blockedIds.add(id));
+      if (typeof handoffState.volume === 'number') volume = Math.max(0, Math.min(100, Math.round(handoffState.volume)));
+      if (typeof handoffState.muted === 'boolean') isMuted = handoffState.muted;
+      if (handoffState.playing) userStarted = true;
+    }
     let currentIdx = 0;
     let currentTrack = null;
     let consecutiveSkips = 0;
@@ -535,6 +574,7 @@ export default {
       const cur = currentTrack || activeList[currentIdx];
       if (cur) {
         blockedIds.add(cur.videoId);
+        writeBlockedSet(blockedIds);
         const rowEl = trackListEl.querySelector(`.ym-row[data-vid="${cur.videoId}"]`);
         if (rowEl) {
           rowEl.classList.add('blocked');
@@ -618,6 +658,55 @@ export default {
       }
     });
 
+    function applyHandoff(st) {
+      if (!st || typeof st !== 'object') return;
+      if (Array.isArray(st.blockedIds)) {
+        st.blockedIds.forEach((id) => blockedIds.add(id));
+        writeBlockedSet(blockedIds);
+      }
+      if (typeof st.volume === 'number') {
+        volume = Math.max(0, Math.min(100, Math.round(st.volume)));
+        volSlider.value = String(volume);
+      }
+      if (typeof st.muted === 'boolean') isMuted = st.muted;
+      if (st.videoId && playlistTracks.length) {
+        const found = playlistTracks.findIndex((t) => t.videoId === st.videoId);
+        if (found >= 0) {
+          currentIdx = found;
+          currentTrack = playlistTracks[found];
+        }
+      }
+      const startSeconds = Math.max(0, Math.floor(Number(st.time) || 0));
+      if (st.playing) userStarted = true;
+      updateNowPlayingFromState();
+      syncButtons();
+      if (player && playerReady && currentTrack) {
+        try {
+          if (isMuted || volume === 0) player.mute();
+          else { player.unMute(); player.setVolume(volume); }
+          if (st.playing) {
+            player.loadVideoById({ videoId: currentTrack.videoId, startSeconds });
+            status.set(0, `Picked up from Room Radio: ${currentTrack.title}`);
+          } else {
+            player.cueVideoById({ videoId: currentTrack.videoId, startSeconds });
+            status.set(0, `Synced from Room Radio: ${currentTrack.title}`);
+          }
+        } catch (_) {}
+      }
+    }
+
+    const onParentMsg = (e) => {
+      if (e.origin !== location.origin || !e.data || e.data.kz !== 'radio-state') return;
+      if (e.data.state && typeof e.data.state === 'object') {
+        handoffState = e.data.state;
+        try {
+          sessionStorage.setItem(RADIO_STATE_KEY, JSON.stringify({ ...e.data.state, active: false, handoff: false }));
+        } catch (_) {}
+        if (playerReady) applyHandoff(e.data.state);
+      }
+    };
+    window.addEventListener('message', onParentMsg);
+
     async function init() {
       try {
         const site = await ctx.site;
@@ -638,7 +727,17 @@ export default {
           if (data && Array.isArray(data.tracks) && data.tracks.length > 0) {
             playlistTracks = data.tracks;
             activeList = playlistTracks;
-            currentTrack = playlistTracks[0];
+            // Start on handoff track from Room Radio if present, otherwise first non-blocked track
+            let startIdx = 0;
+            if (handoffState && handoffState.videoId) {
+              const fIdx = playlistTracks.findIndex((t) => t.videoId === handoffState.videoId);
+              if (fIdx >= 0) startIdx = fIdx;
+            } else {
+              const okIdx = playlistTracks.findIndex((t) => !blockedIds.has(t.videoId));
+              if (okIdx >= 0) startIdx = okIdx;
+            }
+            currentIdx = startIdx;
+            currentTrack = playlistTracks[startIdx];
             if (data.title) playlistTitle = data.title;
             if (data.source) dataSource = data.source;
           }
@@ -653,18 +752,21 @@ export default {
         const YT = await loadYouTubeIframeAPI();
         if (!alive) return;
 
-        const firstVideoId = playlistTracks[0]?.videoId;
+        const firstVideoId = (currentTrack && currentTrack.videoId) || playlistTracks[0]?.videoId;
+        const startSeconds = handoffState ? Math.max(0, Math.floor(Number(handoffState.time) || 0)) : 0;
+        const resumeOnReady = !!(handoffState && handoffState.playing);
         const playerConfig = {
           width: '100%',
           height: '100%',
           host: 'https://www.youtube.com',
           playerVars: {
-            autoplay: 0,
+            autoplay: resumeOnReady ? 1 : 0,
             controls: 1,
             rel: 0,
             playsinline: 1,
             modestbranding: 1,
             origin: location.origin,
+            ...(startSeconds > 0 ? { start: startSeconds } : {}),
             ...(firstVideoId ? {} : { listType: 'playlist', list: playlistId }),
           },
           ...(firstVideoId ? { videoId: firstVideoId } : {}),
@@ -673,14 +775,24 @@ export default {
               if (!alive) return;
               playerReady = true;
               try {
-                player.setVolume(volume);
+                const st = typeof player.getPlayerState === 'function' ? player.getPlayerState() : -1;
+                if (isMuted || volume === 0) player.mute();
+                else { player.unMute(); player.setVolume(volume); }
                 if (!firstVideoId) {
                   player.cuePlaylist({ listType: 'playlist', list: playlistId, index: 0 });
+                } else if (resumeOnReady && (st === -1 || st === 5)) {
+                  player.loadVideoById({ videoId: firstVideoId, startSeconds });
                 }
               } catch (_) {}
               updateNowPlayingFromState();
               syncButtons();
-              status.set(0, 'Ready — click Play or choose any track to begin');
+              status.set(
+                0,
+                resumeOnReady && currentTrack
+                  ? `Picked up from Room Radio: ${currentTrack.title}`
+                  : 'Ready — click Play or choose any track to begin',
+              );
+              handoffState = null;
             },
             onStateChange: (ev) => {
               if (!alive) return;
@@ -725,6 +837,7 @@ export default {
     return {
       unmount() {
         alive = false;
+        window.removeEventListener('message', onParentMsg);
         bag.dispose();
         if (player && typeof player.destroy === 'function') {
           try { player.destroy(); } catch (_) {}

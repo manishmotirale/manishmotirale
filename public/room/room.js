@@ -11,6 +11,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createGuidedTour } from '../lib/tour.js';
 import { detectLite, setLitePreference } from '../lib/lite.js';
+import { createRadio } from './radio.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
@@ -560,9 +561,12 @@ const ART = [
   { hot: 'drawing4', src: 'card-krypton.svg', t: 'Krypton & Rivet — AI Agent & Browser IDE', d: 'Approval-first Bun + TypeScript agent (CLI/WhatsApp/Telegram) & browser-first code workspace' },
   { hot: 'mags', src: 'card-internship.svg', t: 'The Developers Arena Internship & video_hub', d: 'Web Development Internship in Pune & Next.js 15 + ImageKit + MongoDB video sharing platform' },
 ];
+// the radio plays directly in the room (it does NOT push into the CRT desktop):
+// YouTube Music playlist powered by unauthenticated ytmusic-api + official YouTube IFrame Player API
+const radio = createRadio({ sitePromise: siteP, say: (m) => toast(m) });
 const ACT = {
   computer: { tip: COARSE ? 'Tap to power on Manish XP' : 'Power on Manish XP', run: () => enter(false) },
-  boombox: { tip: 'Open My Music on the computer', run: () => enter(false, { id: 'music' }) },
+  boombox: { tip: () => (radio.on ? 'Turn the radio off' : 'Turn the radio on'), run: () => { radio.toggle(); hover = null; } },
   lanyard: { tip: 'DYPCOE · SPPU (9.02 CGPA): see my résumé', run: () => enter(false, { id: 'resume' }) },
   note0: { tip: 'Manish Aadhar Motirale — get in touch', run: () => enter(false, { id: 'contact' }) },
   note1: { tip: '9.02 CGPA · Zero backlogs', run: () => toast('9.02 / 10 CGPA through Sem 6 at DYPCOE Akurdi (SPPU)!') },
@@ -584,7 +588,7 @@ Object.assign(ACT, {
   robot: { tip: 'AI Bot', run: () => { beep(); toast('BEEP. TypeScript & Next.js compiled. Zero errors.'); } },
   alarm: { tip: 'What time is it?', run: () => toast(`It is ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} IST. Great moment to schedule an interview!`) },
   mug: { tip: 'Chai mug', run: () => toast('Empty cutting-chai mug. A Next.js deployment must be live.') },
-  headphones: { tip: 'Open My Music on the computer', run: () => enter(false, { id: 'music' }) },
+  headphones: { tip: 'Shuffle a track on the radio', run: () => { radio.shuffle(); hover = null; } },
   plant: { tip: 'Plant', run: () => toast('Still thriving through late-night Pune hackathon sprints.') },
   succulent: { tip: 'Succulent', run: () => toast('Low latency. High throughput.') },
   switch: { tip: 'Light switch', run: () => party('Hackathon win mode! Eight seconds of fairy-light celebration.') },
@@ -782,6 +786,12 @@ addEventListener('message', (e) => {
   if (e.data.kz === 'ready') { siteReady = true; reveal(); }
   else if (e.data.kz === 'app' && typeof e.data.id === 'string') {
     seen(e.data.id.slice(0, 60));
+    if (e.data.id === 'music' || e.data.id === 'media') {
+      const snap = radio.handoff();
+      if (snap && e.data.id === 'music' && iframe && iframe.contentWindow) {
+        try { iframe.contentWindow.postMessage({ kz: 'radio-state', state: snap }, location.origin); } catch (_) {}
+      }
+    }
   }
 });
 function enter(fast, target) {
@@ -791,7 +801,7 @@ function enter(fast, target) {
   if (zoomed) { ensureIframe(target); return; }
   closeLane(); closeArt(); setHover(null);
   if (bootT < 0) { bootT = 0; power = 0.001; }
-  hint.classList.remove('on'); lampTarget = 1;
+  hint.classList.remove('on'); lampTarget = 1; radio.duck(0.35); document.body.classList.add('zooming');
   const p = parkPose();
   // size the glass area first (as it will be once parked), so the site inside loads at its real desktop size
   const sp = camera.position.clone(), sq = camera.quaternion.clone(), su = camera.up.clone(), sf = camera.fov;
@@ -806,7 +816,7 @@ function enter(fast, target) {
 }
 function leave() {
   if (zoom || !zoomed) return;
-  zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0;
+  zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0; radio.duck(1);
   const f = (ZF || LITE || REDUCED_MOTION) ? null : startFilm('out', 1.3);
   zoom = { t0: performance.now(), dur: REDUCED_MOTION ? 220 : LITE ? 650 : 1500, from: camera.position.clone(), fromLook: screenCenter.clone(), to: camPos0.clone(), toLook: lookTarget.clone(), upFrom: UP, upTo: camUp.clone(), fovFrom: camera.fov, fovTo: roomFov(), dir: 'out', film: f };
   kick();
@@ -864,7 +874,7 @@ addEventListener('keydown', (e) => {
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { if (lb.classList.contains('on')) closeArt(); else if (lane.classList.contains('on')) closeLane(); else if (zoomed) leave(); }
   else if (lb.classList.contains('on')) { if (e.key === 'ArrowLeft') openArt(artIdx - 1); else if (e.key === 'ArrowRight') openArt(artIdx + 1); }
-  else if (!zoomed && !lane.classList.contains('on') && (e.key === 'Enter' || e.key === ' ')) enter(false);
+  else if (!zoomed && !lane.classList.contains('on') && (e.key === 'Enter' || e.key === ' ') && !/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName || '')) enter(false);
 });
 addEventListener('resize', () => {
   const d = pickDpr();
@@ -895,7 +905,8 @@ if (liteBtn) {
 if (!LITE) loadTex('/room/projB.jpg').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
 if (!LITE) setTimeout(loadOff, 4000);
 if (!LITE) setTimeout(loadFilm, 1200);
-window.__kzRoom = { get lite() { return LITE; }, get liteReason() { return LITE_STATE.reason; }, get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
+if (!SHOT) setTimeout(() => radio.warm(), 2200);      // preload playlist metadata + YouTube IFrame JS (zero playback until clicked)
+window.__kzRoom = { get radio() { return radio.state; }, get lite() { return LITE; }, get liteReason() { return LITE_STATE.reason; }, get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
 
 // ---------------------------------------------------------------- who came by (no cookies, no IP kept): shown on the admin page
 const sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -981,11 +992,11 @@ function frame(now) {
       const dir = zoom.dir, zoom_to = zoom.to, zoom_fov = zoom.fovTo; if (zoom.film) { try { zoom.film.v.pause(); } catch (_) {} } zoom = null; showFilm(null);
       roomMat.uniforms.uMixB.value = dir === 'in' ? 1 : 0;
       if (dir === 'in') {
-        zoomed = true; document.body.classList.add('zoomed'); document.body.style.cursor = 'default';
+        zoomed = true; document.body.classList.remove('zooming'); document.body.classList.add('zoomed'); document.body.style.cursor = 'default';
         camera.up.copy(UP); setFov(zoom_fov); camera.position.copy(zoom_to); camera.lookAt(screenCenter); camera.updateMatrixWorld(); placeCrt();
         document.body.classList.toggle('small', Math.min(innerWidth, innerHeight) < 620);
         reveal();
-      } else { camera.up.copy(camUp); setFov(roomFov()); }
+      } else { document.body.classList.remove('zooming'); camera.up.copy(camUp); setFov(roomFov()); }
     }
   } else if (!zoomed) {
     if (REDUCED_MOTION) par.set(0, 0, 0);
