@@ -2,7 +2,7 @@
 // with rich Problem / Built / Result engineering breakdowns, GitHub source links, and live Vercel app embeds.
 import {
   h, setupRoot, menubar, toolbar, statusbar, addressbar, msgbox, popupMenu, iconSVG,
-  fakeUrl, visibleProjects, detectType, openProject, thumbEl,
+  fakeUrl, visibleProjects, detectType, openProject, thumbEl, lazyDemoVideo,
 } from './projects.kit.js';
 
 const HOME_URL = 'http://www.manish.xp/';
@@ -268,12 +268,15 @@ export default {
           previewHost);
       }
 
+      const demoVidSec = lazyDemoVideo(p, { autoOnVisible: true, compact: false });
+
       page.append(
         ...[
           topBack,
           hero,
           cardsWrap,
           techSec,
+          demoVidSec,
           liveEmbed,
           h('footer', { class: 'br-foot', style: { marginTop: '18px' }, text: 'www.manish.xp · Engineered by Manish Aadhar Motirale (Pune, India)' }),
         ].filter(Boolean),

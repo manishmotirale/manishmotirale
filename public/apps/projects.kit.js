@@ -519,3 +519,88 @@ export function thumbEl(p, w, hgt) {
 
 // ------------------------------------------------------------------ shared text for joke files / notepad docs
 export function plural(n, one, many) { return n === 1 ? one : many; }
+
+/**
+ * Optional muted demo video per project, strictly lazy-loaded (zero network bytes until scrolled into view or clicked).
+ * Returns `null` when `p.demoVideo` is empty/unset.
+ */
+export function lazyDemoVideo(p, { autoOnVisible = true, compact = false } = {}) {
+  const src = p && typeof p.demoVideo === 'string' ? p.demoVideo.trim() : '';
+  if (!src) return null;
+
+  const box = h('div', {
+    class: 'kx-demovid',
+    style: {
+      marginBottom: compact ? '6px' : '16px',
+      padding: compact ? '6px' : '12px',
+      background: '#f4f7fc',
+      border: '1px solid #cdd8ea',
+      borderRadius: '4px',
+    },
+  });
+
+  const label = h('div', {
+    style: { fontSize: compact ? '11px' : '12px', fontWeight: 'bold', color: '#1d3f7a', marginBottom: '6px' },
+    text: 'Muted Project Demo (Lazy-Loaded)',
+  });
+
+  const stage = h('div', {});
+  let mounted = false;
+
+  function mountVideo(autoPlay) {
+    if (mounted) return;
+    mounted = true;
+    stage.textContent = '';
+    const v = h('video', {
+      muted: true,
+      playsinline: true,
+      loop: true,
+      controls: true,
+      preload: 'none',
+      ...(p.cover ? { poster: p.cover } : {}),
+      style: {
+        width: '100%',
+        maxHeight: compact ? '150px' : '380px',
+        display: 'block',
+        background: '#0b101b',
+        borderRadius: '3px',
+        border: '1px solid #9ab4e2',
+      },
+    });
+    v.muted = true;
+    v.defaultMuted = true;
+    v.addEventListener('volumechange', () => {
+      if (!v.muted) v.muted = true;
+    });
+    v.addEventListener('error', () => {
+      box.remove();
+    }, { once: true });
+    v.src = src;
+    stage.append(v);
+    if (autoPlay && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    }
+  }
+
+  const triggerBtn = h('button', {
+    type: 'button',
+    class: 'xp-btn',
+    text: '▶ Load Muted Demo Video',
+    onclick: () => mountVideo(true),
+  });
+  stage.append(triggerBtn);
+  box.append(label, stage);
+
+  if (autoOnVisible && typeof IntersectionObserver === 'function') {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        mountVideo(true);
+      }
+    }, { threshold: 0.2 });
+    io.observe(box);
+  }
+
+  return box;
+}

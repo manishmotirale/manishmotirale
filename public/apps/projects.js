@@ -1,7 +1,7 @@
 // My Projects: an Explorer window listing visible projects, grouped by category.
 import {
   h, setupRoot, menubar, toolbar, statusbar, sideBox, addressbar, msgbox, popupMenu, iconSVG,
-  thumbEl, detectType, visibleProjects, openProject, plural,
+  thumbEl, detectType, visibleProjects, openProject, plural, lazyDemoVideo,
 } from './projects.kit.js';
 
 const TYPE_LABEL = { page: 'Web page', video: 'Video', image: 'Picture' };
@@ -193,10 +193,14 @@ export default {
       const body = h('div', { class: 'pj-details' });
       if (p) {
         body.append(
-          h('b', { class: 'pj-d-title', text: p.title }),
-          h('span', { class: 'pj-d-line', text: [p.category, p.year].filter(Boolean).join(' · ') }),
-          p.description ? h('p', { class: 'pj-d-desc', text: p.description }) : null,
-          h('span', { class: 'pj-d-line dim', text: `${TYPE_LABEL[t]}. ${OPENS_IN[t]}.` }));
+          ...[
+            h('b', { class: 'pj-d-title', text: p.title }),
+            h('span', { class: 'pj-d-line', text: [p.category, p.year].filter(Boolean).join(' · ') }),
+            p.description ? h('p', { class: 'pj-d-desc', text: p.description }) : null,
+            lazyDemoVideo(p, { autoOnVisible: false, compact: true }),
+            h('span', { class: 'pj-d-line dim', text: `${TYPE_LABEL[t]}. ${OPENS_IN[t]}.` }),
+          ].filter(Boolean),
+        );
       } else {
         const n = loaded ? shown().length : 0;
         body.append(
