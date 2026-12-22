@@ -501,9 +501,9 @@ function addBlenderQuad(cornersBlender, canvas, opacity = 1) {
     [cx + w / 2, 0.793, cz - h / 2],
     [cx - w / 2, 0.793, cz - h / 2],
   ], cv);
-  wallQuad(-1.00, 1.62, 0.402, 0.502, makeWallPoster('#261c16', '#e09538', '1ST PLACE · AVISHKAR (SPPU)', 'MYCITY\nCIVIC TECH\nPLATFORM', 'Auto-GPS · Photo Proof\nNext.js · Prisma · Postgres', 'MANISH AADHAR MOTIRALE'));
-  wallQuad(-0.47, 1.60, 0.362, 0.510, makeWallPoster('#141926', '#6da4f2', 'AI & LLM ARCHITECTURE', 'NEXACHAT\n& API PILOT\nSTUDIOS', 'Vercel AI SDK · TypeScript\nREST · GraphQL · WebSockets', 'GITHUB.COM/MANISHMOTIRALE'));
-  wallQuad(0.42, 1.70, 0.302, 0.376, makeWallPoster('#2b2118', '#e6a64c', 'CAMPUS AI LEADERSHIP', 'GEMINI AI\nAMBASSADOR', 'DYPCOE Akurdi · SPPU\n9.02 / 10 CGPA', 'SIH QUALIFIER · 30+ REPOS'));
+  wallQuad(-1.00, 1.62, 0.402, 0.502, makeWallPoster('#261c16', '#e09538', '1ST PLACE · AVISHKAR (SPPU)', 'MYCITY\nCIVIC TECH\nPLATFORM', 'AI Vision · GPS · Photo Proof\nNext.js 16 · Prisma · Postgres', 'MANISH AADHAR MOTIRALE'));
+  wallQuad(-0.47, 1.60, 0.362, 0.510, makeWallPoster('#141926', '#6da4f2', 'DEV TOOLING & AI WORKSPACES', 'API-PILOT\n& NEXACHAT\nSTUDIOS', 'REST · GraphQL · WebSockets\nVercel AI SDK v7 · Postgres', 'MANISH AADHAR MOTIRALE'));
+  wallQuad(0.42, 1.70, 0.302, 0.376, makeWallPoster('#2b2118', '#e6a64c', 'CAMPUS AI LEADERSHIP', 'GEMINI AI\nAMBASSADOR', 'DYPCOE Akurdi · SPPU\n9.02 / 10 CGPA', 'MANISH AADHAR MOTIRALE'));
 }
 
 // ---------------------------------------------------------------- things in the room you can click
@@ -517,15 +517,15 @@ try { if (sessionStorage.getItem('kz.note') === '0') document.body.classList.add
 document.getElementById('note-x').addEventListener('click', (e) => { e.stopPropagation(); document.body.classList.add('note-off'); try { sessionStorage.setItem('kz.note', '0'); } catch (_) {} });
 
 const ART = [
-  { hot: 'poster_destress', src: 'poster-mycity.svg', t: 'MyCity — 1st Place Avishkar (SPPU)', d: 'Crowdsourced civic issue reporting & proof-verified resolution platform · Next.js, Node.js, MongoDB' },
-  { hot: 'poster_ball', src: 'poster-nexachat.svg', t: 'NexaChat & API Pilot — AI Developer Studios', d: 'Multi-provider LLM streaming workspace & self-hostable REST/GraphQL/WebSocket API studio' },
-  { hot: 'poster_reset', src: 'poster-gemini.svg', t: 'Google Gemini Student Ambassador @ DYPCOE', d: 'Campus AI workshops, Smart India Hackathon Qualifier (Res-Q) & 9.02/10 CGPA @ SPPU' },
-  { hot: 'drawing0', src: 'card-genv.svg', t: 'Gen-V — AI UI Code Generator', d: 'Natural-language to responsive React/Next.js + Tailwind live preview sandbox' },
-  { hot: 'drawing1', src: 'card-algoarena.svg', t: 'AlgoArena — Multi-Language Code Judge', d: 'Embedded Monaco Editor + automated C++, C, JavaScript & TypeScript DSA judge' },
-  { hot: 'drawing2', src: 'card-sortsonix.svg', t: 'SortSonix — 13-Algorithm DAA Visualizer', d: 'Live dual-compare sorting visualizer with Web Audio synthesis' },
-  { hot: 'drawing3', src: 'card-barcode.svg', t: 'BarCode — Multilingual Lyrics Studio', d: 'Synced LRC audio playback & bar decoding across English, Hindi & Marathi' },
-  { hot: 'drawing4', src: 'card-krypton.svg', t: 'Krypton — Multi-Channel AI Agent', d: 'Personal AI assistant across CLI, WhatsApp & Telegram built with Bun & Vercel AI SDK' },
-  { hot: 'mags', src: 'card-internship.svg', t: 'Web Dev Internship — The Developers Arena', d: 'React.js e-commerce catalog/cart workflows, REST APIs & Git release delivery in Pune' },
+  { hot: 'poster_destress', src: 'poster-mycity.svg', t: 'MyCity — 1st Place Avishkar (SPPU)', d: 'Gamified civic issue reporting with Gemini 2.5 Flash Vision, OpenStreetMap GPS & proof-verified closure' },
+  { hot: 'poster_ball', src: 'poster-apipilot.svg', t: 'Api-Pilot & NexaChat — Developer & AI Studios', d: 'Multi-protocol REST/GraphQL/WebSocket API studio & Vercel AI SDK v7 multi-model LLM workspace' },
+  { hot: 'poster_reset', src: 'poster-gemini.svg', t: 'Google Gemini Student Ambassador @ DYPCOE', d: 'Manish Aadhar Motirale · Campus AI workshops, SIH Qualifier (Res-Q) & 9.02/10 CGPA @ SPPU' },
+  { hot: 'drawing0', src: 'card-deckgen.svg', t: 'DeckGen — AI Presentation & PPTX Studio', d: 'TanStack Start, React 19, Vite + Nitro & Prisma 7 slide copilot with editable PowerPoint export' },
+  { hot: 'drawing1', src: 'card-genv.svg', t: 'Gen-V — AI Next.js Application Generator', d: 'Inngest Agent Kit + E2B isolated cloud sandboxes with live preview & ZIP/GitHub export' },
+  { hot: 'drawing2', src: 'card-pulseboard.svg', t: 'PulseBoard — MERN Uptime & Incident Tracker', d: 'Automated HTTP/HTTPS health probes, latency telemetry & Playwright E2E CI pipeline' },
+  { hot: 'drawing3', src: 'card-barcode.svg', t: 'BarCode — Multilingual Rap Lyrics Studio', d: '5-catalog search, bi-directional LRC sync & Hinglish/Hindi/Marathi/English bar decoding' },
+  { hot: 'drawing4', src: 'card-krypton.svg', t: 'Krypton & Rivet — AI Agent & Browser IDE', d: 'Approval-first Bun + TypeScript agent (CLI/WhatsApp/Telegram) & browser-first code workspace' },
+  { hot: 'mags', src: 'card-internship.svg', t: 'The Developers Arena Internship & video_hub', d: 'Web Development Internship in Pune & Next.js 15 + ImageKit + MongoDB video sharing platform' },
 ];
 // the radio plays in the room (it does not send you to the computer): clips of my playlist, out of the left speaker
 const radio = createRadio({ say: (m) => toast(m) });

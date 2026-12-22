@@ -1,20 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172554"/>
-      <stop offset="100%" stop-color="#0f766e"/>
-    </linearGradient>
-  </defs>
-  <rect width="720" height="640" fill="url(#bg)"/>
-  <rect x="28" y="28" width="664" height="584" rx="14" fill="rgba(10,15,28,0.45)" stroke="#fbbf24" stroke-width="3"/>
-  <rect x="64" y="72" width="440" height="34" rx="5" fill="#fbbf24"/>
-  <text x="80" y="95" fill="#111827" font-family="Tahoma, sans-serif" font-size="15" font-weight="bold">1ST PLACE WINNER · AVISHKAR (SPPU)</text>
-  <text x="64" y="180" fill="#ffffff" font-family="Tahoma, Verdana, sans-serif" font-size="48" font-weight="bold">MyCity</text>
-  <text x="64" y="226" fill="#fbbf24" font-family="Tahoma, Verdana, sans-serif" font-size="23">Crowdsourced Civic Issue Reporting Platform</text>
-  <line x1="64" y1="274" x2="656" y2="274" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
-  <text x="68" y="350" fill="#f1f5f9" font-family="Tahoma, Verdana, sans-serif" font-size="20">• Photo/video issue reporting with Auto-GPS mapping</text>
-  <text x="68" y="394" fill="#f1f5f9" font-family="Tahoma, Verdana, sans-serif" font-size="20">• Community upvoting &amp; municipal escalation</text>
-  <text x="68" y="438" fill="#f1f5f9" font-family="Tahoma, Verdana, sans-serif" font-size="20">• Mandatory proof-of-work photo verification</text>
-  <text x="68" y="482" fill="#f1f5f9" font-family="Tahoma, Verdana, sans-serif" font-size="20">• Civic Watchdog &amp; Impact Hero recognition</text>
-  <text x="64" y="576" fill="rgba(255,255,255,0.78)" font-family="Consolas, monospace" font-size="17">MANISH AADHAR MOTIRALE · PUNE · MANISH XP</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520">
+  <rect width="720" height="520" fill="#1e1611"/>
+  <rect x="24" y="24" width="672" height="472" fill="none" stroke="#f59e0b" stroke-width="4"/>
+  <text x="52" y="78" fill="#f59e0b" font-family="Tahoma, Verdana, sans-serif" font-weight="bold" font-size="18" letter-spacing="1.2">1ST PLACE · AVISHKAR (SPPU)</text>
+  <text x="52" y="156" fill="#fff6e6" font-family="Tahoma, Verdana, sans-serif" font-weight="bold" font-size="44">MyCity</text>
+  <text x="52" y="204" fill="#e2d1b8" font-family="Tahoma, Verdana, sans-serif" font-size="25">Civic Issue &amp; AI Vision Platform</text>
+  <line x1="52" y1="246" x2="668" y2="246" stroke="rgba(255,246,230,0.22)" stroke-width="2"/>
+  <text x="52" y="302" fill="#f3e7d3" font-family="Tahoma, Verdana, sans-serif" font-size="19">Gemini 2.5 Flash Vision · OpenStreetMap GPS · 5-Upvote Escalat</text>
+  <text x="52" y="334" fill="#f3e7d3" font-family="Tahoma, Verdana, sans-serif" font-size="19">ion · Proof Photos · Next.js 16 &amp; PostgreSQL</text>
+  <rect x="52" y="416" width="616" height="3" fill="#f59e0b"/>
+  <text x="52" y="456" fill="#fff6e6" font-family="Tahoma, Verdana, sans-serif" font-weight="bold" font-size="17">MANISH AADHAR MOTIRALE · PUNE, INDIA · GITHUB.COM/MANISHMOTIRALE</text>
 </svg>

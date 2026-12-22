@@ -25,11 +25,11 @@
   --ink: #141a26; --soft: #2b3445; --muted: #515a6b; --accent: #1b4fbf; --rule: #cfd6e4; --tint: #f2f5fb;
   position: relative; width: 794px; height: 1123px; overflow: hidden; flex: none;
   background: #fff; color: var(--ink); display: flex; flex-direction: column;
-  font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font: 11px/1.44 "Helvetica Neue", Helvetica, Arial, sans-serif;
   -webkit-user-select: text; user-select: text; text-align: left;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-.app-resume .rs-page.rs-compact { font-size: 10.3px; line-height: 1.42; }
+.app-resume .rs-page.rs-compact { font-size: 10.6px; line-height: 1.42; }
 .app-resume .rs-page * { box-sizing: border-box; }
 
 .app-resume .rs-header { flex: none; padding: 2.9em 3.4em 1.25em; }

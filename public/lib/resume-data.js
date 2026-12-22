@@ -1,5 +1,5 @@
-// Structured résumé data for Manish XP (the on-screen CV and the About Me window).
-// Kept strictly in sync with Manish Aadhar Motirale's official 2-page Master Resume.
+// Structured résumé data for Manish XP (the on-screen CV, About Me window, Guided Tour, and Desktop Helper).
+// Kept strictly in sync with Manish Aadhar Motirale's verified resume & GitHub repositories.
 // Deliberately excluded for privacy: phone number and home street address.
 
 export const resume = {
@@ -10,8 +10,8 @@ export const resume = {
 
   summary:
     'Full-stack software engineer based in Pune, Maharashtra, with hands-on experience designing, building, and deploying ' +
-    'scalable web applications using React.js, Next.js, Node.js, TypeScript, SQL, and MongoDB. Strong practical knowledge ' +
-    'of Large Language Models (LLMs), how AI systems operate, and multi-provider AI workflows, backed by solid fundamentals ' +
+    'scalable web applications using React.js, Next.js, Node.js, TypeScript, PostgreSQL, and MongoDB. Strong practical knowledge ' +
+    'of Large Language Models (LLMs), AI agent workflows, and multi-provider AI integrations, backed by solid fundamentals ' +
     'in C/C++, Data Structures & Algorithms, Object-Oriented Programming, and System Design. Open to half-time internships ' +
     'and full-time software engineering roles across Pune, Maharashtra, and pan-India.',
 
@@ -32,9 +32,7 @@ export const resume = {
       bullets: [
         'Developed full-stack web applications and responsive frontend interfaces using React.js, HTML5, CSS3, and JavaScript.',
         'Implemented client-side routing and modular state management to build end-to-end product catalog and shopping cart workflows.',
-        'Integrated backend RESTful APIs and structured data flows to support dynamic user interactions across web modules.',
-        'Reviewed requirements, validated edge cases, tracked defects to resolution, and maintained technical documentation in GitHub.',
-        'Collaborated with a cross-functional engineering team using Git and GitHub workflows to deliver features on schedule.',
+        'Integrated backend RESTful APIs, validated edge cases, tracked defects to resolution, and delivered features via Git/GitHub workflows.',
       ],
     },
   ],
@@ -62,51 +60,48 @@ export const resume = {
 
   projects: [
     {
-      title: 'MyCity — Crowdsourced Civic Issue Reporting Platform',
-      org: 'Next.js · Node.js · MongoDB · NextAuth · Auto-GPS Mapping',
+      title: 'MyCity — Gamified Civic Issue Reporting Platform (Live)',
+      org: 'Next.js 16 · TypeScript · PostgreSQL · Prisma · NextAuth · Gemini 2.5 Flash Vision · Leaflet',
       location: '1st Place · Avishkar',
       dates: '2026',
       bullets: [
-        'Built a full-stack civic platform enabling citizens to report local issues with photo/video uploads, category tags, and auto-detected GPS coordinates.',
-        'Engineered community upvoting with automatic priority escalation to municipal authorities, real-time status tracking, and mandatory proof-of-work photo verification before closure.',
-        'Won 1st Place at the Avishkar Competition (SPPU) and added civic contributor badges (Civic Watchdog, Impact Hero).',
+        'Built a full-stack civic platform with AI Vision photo report drafting, OpenStreetMap GPS pinning, 5-upvote community escalation into Authority queues, mandatory proof-of-resolution photos, and transactional Civic Coins + medals (1st Place Winner, Avishkar SPPU).',
       ],
     },
     {
-      title: 'NexaChat — Real-Time Multi-Model AI Chat Application',
-      org: 'Next.js · TypeScript · Vercel AI SDK · MongoDB · Multi-Provider LLMs',
-      location: 'AI Workspace',
-      dates: '2026',
-      bullets: [
-        'Developed a real-time conversational AI workspace supporting token-by-token streaming responses and multi-provider LLM routing.',
-        'Architected persistent conversation history in MongoDB with mid-thread model switching and resilient error recovery for dropped or delayed API streams.',
-      ],
-    },
-    {
-      title: 'API Pilot — Self-Hostable AI-Powered API Testing Studio',
-      org: 'Next.js · React.js · TypeScript · Prisma · PostgreSQL · WebSockets',
+      title: 'Api-Pilot — Self-Hostable AI API Testing & Collaboration Studio',
+      org: 'Next.js 16 · React 19 · TypeScript · Prisma 7 · PostgreSQL · Better Auth · WebSockets / GraphQL',
       location: 'Developer Tooling',
       dates: '2026',
       bullets: [
-        'Built a self-hostable multi-protocol API studio supporting REST, GraphQL, WebSocket, SSE, and Socket.IO with collection runners and encrypted environment secrets.',
+        'Engineered a dark-mode multi-protocol API workspace supporting REST, GraphQL, WebSocket, SSE, and Socket.IO with pre/post scripts, collection runners, encrypted environment secrets, scheduled monitors, and an AI Copilot.',
       ],
     },
     {
-      title: 'Gen-V — AI-Powered UI Code Generation Tool',
-      org: 'React.js · Next.js · Tailwind CSS · LLM APIs · Live Sandbox',
-      location: 'AI Code Gen',
+      title: 'NexaChat — Multi-Model Streaming AI Assistant Workspace',
+      org: 'Next.js 16 · React 19 · TypeScript · Vercel AI SDK v7 · OpenRouter · Better Auth · PostgreSQL',
+      location: 'AI & LLMs',
       dates: '2026',
       bullets: [
-        'Created an AI UI generator that converts natural-language prompts into responsive React and Next.js components with syntax verification safeguards and a live preview sandbox.',
+        'Built a multi-model AI workspace with real-time token streaming, multimodal attachments with smart provider failover, adaptive personas, Markdown/code/LaTeX/Mermaid rendering, and Prisma 7 conversation persistence.',
       ],
     },
     {
-      title: 'AlgoArena — Online Coding Practice & Automated Judge Platform',
-      org: 'React.js · Next.js · Node.js · Monaco Editor · C++ / C / JS / TS',
-      location: 'Core CS & DSA',
+      title: 'DeckGen — AI Presentation Studio & PPTX Exporter (Live)',
+      org: 'TanStack Start · React 19 · TypeScript · Vite + Nitro · Prisma 7 · PostgreSQL · Better Auth',
+      location: 'AI Productivity',
       dates: '2026',
       bullets: [
-        'Built an online coding platform with categorized DSA problem sets, an embedded VS Code-grade Monaco Editor, and an automated multi-language execution judge handling boundary inputs and timeouts.',
+        'Developed a full-stack presentation generator that turns raw notes into topic-illustrated multi-slide narratives with an AI Chat Copilot for live edits, slideshow mode, and direct PowerPoint (.pptx) export.',
+      ],
+    },
+    {
+      title: 'PulseBoard — MERN Uptime Monitoring & Incident Tracker (Live)',
+      org: 'MongoDB · Express.js · React.js · Node.js · JWT Auth · Playwright E2E · GitHub Actions CI',
+      location: 'Full-Stack MERN',
+      dates: '2026',
+      bullets: [
+        'Built an automated HTTP/HTTPS endpoint health monitor with scheduled probes, live uptime and latency telemetry dashboards, incident lifecycle management, and Playwright E2E tests in CI.',
       ],
     },
   ],
@@ -146,28 +141,27 @@ export const resume = {
   skills: [
     { label: 'Languages', items: ['C++', 'C (fundamentals)', 'JavaScript (ES6+)', 'TypeScript'] },
     { label: 'Core CS', items: ['Data Structures & Algorithms', 'Object-Oriented Programming (OOP)', 'System Design Fundamentals'] },
-    { label: 'Frontend', items: ['React.js', 'Next.js (App Router)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Shadcn/ui', 'Framer Motion'] },
-    { label: 'Backend & DB', items: ['Node.js', 'Bun', 'Express.js', 'RESTful APIs', 'WebSockets', 'SQL', 'MongoDB', 'PostgreSQL', 'Prisma', 'Drizzle ORM', 'Supabase', 'Convex'] },
-    { label: 'AI & LLMs', items: ['Large Language Models (LLMs)', 'Vercel AI SDK', 'Multi-Provider LLM Routing', 'Streaming Responses', 'Prompt Engineering'] },
-    { label: 'Tools & Spoken', items: ['Git', 'GitHub', 'Google Cloud DevOps', 'NextAuth', 'Better Auth', 'Clerk', 'Razorpay', 'Postman', 'VS Code', 'English', 'Hindi', 'Marathi'] },
+    { label: 'Frontend', items: ['React.js (React 19)', 'Next.js 16 (App Router)', 'TanStack Start', 'HTML5', 'CSS3', 'Tailwind CSS v4', 'Shadcn/ui'] },
+    { label: 'Backend & DB', items: ['Node.js', 'Bun', 'Express.js', 'RESTful APIs', 'GraphQL', 'WebSockets / SSE', 'PostgreSQL', 'MongoDB', 'Prisma 7', 'Drizzle ORM', 'Supabase', 'Convex'] },
+    { label: 'AI & Agents', items: ['Large Language Models (LLMs)', 'Vercel AI SDK v7', 'OpenRouter', 'Gemini Vision', 'Inngest Agent Kit', 'E2B Sandboxes', 'Prompt Engineering'] },
+    { label: 'Tools & Spoken', items: ['Git & GitHub', 'Playwright E2E', 'Google Cloud DevOps', 'NextAuth / Better Auth / Clerk', 'Postman', 'VS Code', 'English', 'Hindi', 'Marathi'] },
   ],
 
-  tools: ['Git & GitHub', 'VS Code', 'Postman', 'Vercel AI SDK', 'Prisma', 'Drizzle ORM', 'NextAuth', 'Docker / Cloud DevOps'],
+  tools: ['Git & GitHub', 'VS Code', 'Postman', 'Vercel AI SDK', 'Prisma', 'Playwright', 'NextAuth / Better Auth'],
   languages: ['English', 'Hindi', 'Marathi'],
-  interests: ['Large Language Models', 'System Design', 'Algorithmic Problem Solving', 'Multilingual Hip-Hop Lyrics Decoding'],
+  interests: ['Large Language Models & Agents', 'System Design', 'Algorithmic Problem Solving', 'Multilingual Hip-Hop Lyrics Decoding'],
 
   highlights: [
-    { key: 'avishkar', title: '1st Place Winner — Avishkar (SPPU)', text: 'Won 1st place for MyCity, a crowdsourced civic reporting & proof-verified resolution platform.' },
+    { key: 'avishkar', title: '1st Place Winner — Avishkar (SPPU)', text: 'Won 1st place for MyCity, a gamified AI-Vision civic reporting & proof-verified resolution platform.' },
     { key: 'intern', title: 'Web Dev Intern — The Developers Arena', text: 'Built React.js e-commerce catalog/cart workflows, integrated REST APIs, and drove Git team releases in Pune.' },
     { key: 'gemini', title: 'Google Gemini Student Ambassador', text: 'Leading campus generative AI workshops, product trials, and hands-on LLM sessions at DYPCOE Akurdi.' },
     { key: 'academics', title: '9.02 / 10 CGPA & SIH Qualifier', text: 'Final-year B.E. Computer Engineering @ SPPU (0 backlogs) and Smart India Hackathon qualifier (Res-Q).' },
   ],
 
   chips: [
-    'C++', 'TypeScript', 'JavaScript', 'React.js', 'Next.js', 'Node.js', 'Bun',
-    'Vercel AI SDK', 'Multi-Provider LLMs', 'SQL', 'PostgreSQL', 'MongoDB',
-    'Prisma', 'Convex', 'Data Structures & Algorithms', 'System Design',
-    'Tailwind CSS', 'Git & GitHub',
+    'C++', 'TypeScript', 'JavaScript', 'React 19', 'Next.js 16', 'TanStack Start', 'Node.js', 'Bun',
+    'Vercel AI SDK', 'OpenRouter & Gemini', 'PostgreSQL', 'MongoDB', 'Prisma 7',
+    'Data Structures & Algorithms', 'System Design', 'Playwright', 'Tailwind CSS', 'Git & GitHub',
   ],
 };
 
