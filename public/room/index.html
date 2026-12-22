@@ -74,11 +74,16 @@
   #toast { position: fixed; left: 50%; top: 18vh; transform: translateX(-50%); z-index: 8; color: #fff6e6; font-size: 14px; padding: 9px 14px; border-radius: 4px;
            background: rgba(20,12,6,.86); border: 1px solid rgba(255,246,230,.4); opacity: 0; transition: opacity .3s; pointer-events: none; }
   #toast.on { opacity: 1; }
-  /* fast lane button + panel */
+  /* fast lane + guided tour buttons */
   #fast { left: 18px; bottom: 16px; background: #fff6e6; color: #2a1d14; border-color: #fff6e6; font-weight: bold; opacity: .95; }
   #fast:hover { opacity: 1; background: #fff; }
+  #tour-btn { left: 248px; bottom: 16px; background: rgba(14, 78, 212, .88); border-color: rgba(173, 206, 255, .75); color: #fff; font-weight: bold; opacity: .95; }
+  #tour-btn:hover { opacity: 1; background: #1458e8; }
   body.zoomed #fast { left: auto; right: 18px; bottom: auto; top: 16px; }
+  body.zoomed #tour-btn { left: auto; right: 248px; bottom: auto; top: 16px; }
   body.zoomed.small #fast { top: 52px; }
+  body.zoomed.small #tour-btn { display: none; }
+  @media (max-width: 640px) { #tour-btn { left: 18px; bottom: 52px; } }
   .veil { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; background: rgba(12,7,4,.72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); padding: 16px; box-sizing: border-box; }
   .veil.on { display: flex; }
   .x { position: absolute; top: 10px; right: 12px; all: unset; cursor: pointer; position: absolute; top: 8px; right: 10px; font-size: 18px; padding: 6px 10px; color: inherit; opacity: .7; }
@@ -130,6 +135,7 @@
   <button id="back" class="btn">‹ Back to room</button>
   <button id="full" class="btn">Full screen ⤢</button>
   <button id="fast" class="btn">In a hurry? Résumé + top work</button>
+  <button id="tour-btn" class="btn">▶ 30s Guided Tour</button>
   <div id="eggs"></div>
   <div id="tip"></div>
   <div id="toast" role="status"></div>

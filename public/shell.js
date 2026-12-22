@@ -3,6 +3,7 @@
 import { APPS } from './apps/index.js';
 import { iconCanvas } from './lib/icons.js';
 import { paintLogo, paintAvatar } from './lib/boot.js';
+import { createGuidedTour } from './lib/tour.js';
 
 const params = new URLSearchParams(location.search);
 const store = {
@@ -23,6 +24,15 @@ export function createShell(stage, wm) {
   const mobile = !!stage.mobile;
   let desktopCb = null;
 
+  const desktopTour = createGuidedTour({
+    sitePromise: stage.site(),
+    onStep(step) {
+      if (step.kind === 'cgpa') openApp('about');
+      else if (step.kind === 'project') openApp('browser', { projectId: step.projectId });
+      else if (step.kind === 'resume') openApp('resume');
+    },
+  });
+
   // ================================================================== core programs
   wm.register({
     id: 'welcome', title: 'Welcome to Manish XP', icon: 'about', size: 'auto', position: 'hero', dialog: true,
@@ -41,6 +51,7 @@ export function createShell(stage, wm) {
           <div class="btns">
             <button class="xpbtn default hover" id="btn-resume">Open résumé</button>
             <button class="xpbtn" id="btn-projects">Show me projects</button>
+            <button class="xpbtn" id="btn-tour">▶ 30s Tour</button>
           </div>
         </div>
       </div>`;
@@ -57,6 +68,7 @@ export function createShell(stage, wm) {
       addEventListener('pointermove', unhover);
       btnR.addEventListener('click', () => ctx.openApp('resume'));
       root.querySelector('#btn-projects').addEventListener('click', () => ctx.openApp('projects'));
+      root.querySelector('#btn-tour').addEventListener('click', () => { ctx.close(); desktopTour.start(); });
       return { unmount() { removeEventListener('pointermove', unhover); } };
     },
   });
@@ -83,6 +95,7 @@ export function createShell(stage, wm) {
     const alias = { cv: 'resume', 'my resume': 'resume', work: 'projects', portfolio: 'projects', 'my projects': 'projects', youtube: 'music', yt: 'music', playlist: 'music', play: 'games',
                     email: 'contact', mail: 'contact', sign: 'guestbook', me: 'about', manish: 'about', bin: 'recycle', draw: 'paint', notes: 'notepad' };
     const id = alias[x] || x;
+    if (x === 'tour' || x === '30s' || x === 'guided tour') { desktopTour.start(); return true; }
     if (x === 'hire' || x === 'hire me' || x === 'hire manish') { openApp('contact'); setTimeout(() => balloon('Excellent choice', 'The form is open. Say hello to Manish Aadhar Motirale.'), 500); return true; }
     if (x === 'github') { window.open('https://github.com/manishmotirale', '_blank', 'noopener'); return true; }
     if (x === 'linkedin') { window.open('https://www.linkedin.com/in/manish-motirale', '_blank', 'noopener'); return true; }
@@ -460,6 +473,15 @@ export function createShell(stage, wm) {
     item(left, 'contact', 'Contact Me', 'Send me a message', true);
     item(left, 'music', 'My Music', 'What I play while I code', true);
     item(right, 'about', 'About Me');
+    {
+      const tb = h('button', 'sm-item');
+      tb.type = 'button'; tb.setAttribute('role', 'menuitem');
+      tb.appendChild(stage.icon('info', 24));
+      const tt = h('span', 'sm-text'); tt.appendChild(h('span', 'sm-label', '30s Guided Tour'));
+      tb.appendChild(tt);
+      tb.addEventListener('click', () => { closeStart(); desktopTour.start(); });
+      right.appendChild(tb);
+    }
     const g = item(right, 'games', 'Games');
     g.classList.add('has-sub');
     g.replaceWith(g.cloneNode(true));

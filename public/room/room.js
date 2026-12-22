@@ -9,6 +9,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { createGuidedTour } from '../lib/tour.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
@@ -815,8 +816,31 @@ addEventListener('click', (e) => {
   if (k && ACT[k]) { found(k); ACT[k].run(); }
 });
 document.getElementById('skip').addEventListener('click', (e) => { e.stopPropagation(); enter(true); });
-document.getElementById('back').addEventListener('click', (e) => { e.stopPropagation(); leave(); });
+document.getElementById('back').addEventListener('click', (e) => { e.stopPropagation(); roomTour.stop(); leave(); });
 document.getElementById('full').addEventListener('click', (e) => { e.stopPropagation(); location.href = siteUrl(null).replace(/[?&]room=1/, ''); });
+
+// 30-second skippable guided tour (CGPA -> top 3 projects -> 2-page résumé)
+const roomTour = createGuidedTour({
+  sitePromise: siteP,
+  onStep(step) {
+    closeLane();
+    closeArt();
+    if (step.kind === 'cgpa') {
+      if (zoomed) leave();
+      toast('9.02 / 10 CGPA · B.E. Computer Engineering @ DYPCOE Akurdi (SPPU)');
+    } else if (step.kind === 'project') {
+      enter(true, { id: 'project:' + step.projectId });
+    } else if (step.kind === 'resume') {
+      enter(true, { id: 'resume' });
+    }
+  },
+});
+document.getElementById('tour-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  seen('guided-tour');
+  if (roomTour.active) roomTour.stop();
+  else roomTour.start();
+});
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 let keyBuf = [], typed = '', lastInput = performance.now();
 const awake = () => { lastInput = performance.now(); };
