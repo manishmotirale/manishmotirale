@@ -1,26 +1,26 @@
 // Notepad: a plain text window. Ships with Welcome.txt (a short guide for recruiters).
 import { h, setupRoot, menubar, statusbar, msgbox, downloadBlob } from './projects.kit.js';
 
-const WELCOME = (name = 'Manish Aadhar Motirale', nick = 'Manish') => `Welcome to ${nick} XP
-${'='.repeat(`Welcome to ${nick} XP`.length)}
+const WELCOME = (name = 'Manish Aadhar Motirale') => `Welcome to Manish XP
+====================
 
 Hi, I'm ${name}, a Full-Stack Software Engineer & AI/LLM builder based in Pune, Maharashtra (B.E. Computer Engineering @ DYPCOE Akurdi, SPPU · 9.02/10 CGPA).
 
 If you're here to hire or collaborate, double-click any of these on the desktop:
 
   My Resume     my full 2-page CV, ready to print or download
-  My Projects   MyCity (Avishkar #1), NexaChat, API Pilot, Gen-V & more
+  My Projects   MyCity (Avishkar #1), Api-Pilot, NexaChat, DeckGen & more
   Contact Me    send me a message, I'll reply by email
 
 Tip: the Start menu has 7 original games, Paint, and a Guestbook.
 
 Thanks for stopping by,
-${name.split(' ')[0]}
+${name}
 `;
 
 /** Built-in documents other apps can open by name: ctx.openApp('notepad', { file: 'Welcome.txt' }) */
 export const DOCS = {
-  'Welcome.txt': (s) => WELCOME(s.displayName || undefined, s.nickname || undefined),
+  'Welcome.txt': (s) => WELCOME(s.displayName || undefined),
 };
 
 function untitled() { return { name: 'Untitled.txt', text: '' }; }

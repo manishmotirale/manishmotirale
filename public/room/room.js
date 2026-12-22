@@ -160,7 +160,7 @@ function drawScreen(dt = 0.016) {
   if (bootT < 3.4) {
     g.fillStyle = '#fff'; g.font = 'bold 116px Tahoma, Verdana, sans-serif'; g.textAlign = 'center'; g.fillText('Manish', 495, 400);
     g.fillStyle = '#ff7a1a'; g.font = 'bold 58px Tahoma, Verdana, sans-serif'; g.fillText('xp', 736, 330);
-    g.fillStyle = '#fff'; g.font = 'bold 25px Tahoma, Verdana, sans-serif'; g.textAlign = 'left'; g.fillText('Manish Motirale®', 292, 290);
+    g.fillStyle = '#fff'; g.font = 'bold 24px Tahoma, Verdana, sans-serif'; g.textAlign = 'left'; g.fillText('Manish Aadhar Motirale®', 292, 290);
     g.strokeStyle = '#b8b8b8'; g.lineWidth = 3; roundRect(392, 500, 240, 26, 8); g.stroke();
     const p = ((bootT * 0.62) % 1) * 300 - 50;
     for (let i = 0; i < 3; i++) {
@@ -448,10 +448,11 @@ function addBlenderQuad(cornersBlender, canvas, opacity = 1) {
     } else {
       ctx.fillStyle = '#364963'; ctx.fillRect(32, 52, 116, 126);
     }
-    ctx.fillStyle = '#26201a'; ctx.font = 'bold 18px Tahoma, sans-serif';
-    ctx.fillText('MANISH M.', 90, 206);
-    ctx.fillStyle = '#4f3a28'; ctx.font = 'bold 15px Tahoma, sans-serif';
-    ctx.fillText('B.E. COMP · 9.02', 90, 232);
+    ctx.fillStyle = '#26201a'; ctx.font = 'bold 13.5px Tahoma, sans-serif';
+    ctx.fillText('MANISH AADHAR', 90, 198);
+    ctx.fillText('MOTIRALE', 90, 214);
+    ctx.fillStyle = '#4f3a28'; ctx.font = 'bold 14px Tahoma, sans-serif';
+    ctx.fillText('B.E. COMP · 9.02', 90, 238);
   };
   drawBadge(null);
   const cx = -0.245, cy = 0.322, cz = 0.94, hw = 0.0275, hh = 0.04, cs = Math.cos(0.12), sn = Math.sin(0.12);
@@ -460,7 +461,7 @@ function addBlenderQuad(cornersBlender, canvas, opacity = 1) {
   const im = new Image(); im.src = '/images/manish-portrait.jpg';
   im.onload = () => { drawBadge(im); ov.tex.needsUpdate = true; kick(); };
 }
-// 2. CRT lower-left bezel brand badge ('manish') at (-0.18, 0.3285, 0.844)
+// 2. CRT lower-left bezel brand badge ('MANISH XP') at (-0.18, 0.3285, 0.844)
 {
   const cv = document.createElement('canvas'); cv.width = 160; cv.height = 48;
   const ctx = cv.getContext('2d');
@@ -468,8 +469,8 @@ function addBlenderQuad(cornersBlender, canvas, opacity = 1) {
   grd.addColorStop(0, '#c69563'); grd.addColorStop(1, '#ae7e4e');
   ctx.fillStyle = grd; ctx.fillRect(0, 0, 160, 48);
   ctx.strokeStyle = 'rgba(92, 58, 28, 0.45)'; ctx.lineWidth = 2; ctx.strokeRect(2, 2, 156, 44);
-  ctx.fillStyle = '#5c3b1e'; ctx.font = 'bold 23px Tahoma, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('manish', 80, 25);
+  ctx.fillStyle = '#5c3b1e'; ctx.font = 'bold 20px Tahoma, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('MANISH XP', 80, 25);
   addBlenderQuad([[-0.222, 0.326, 0.854], [-0.138, 0.326, 0.854], [-0.138, 0.326, 0.833], [-0.222, 0.326, 0.833]], cv);
 }
 // 3. Three main back-wall posters (warm dusk-shaded so they match the Blender Cycles wall & fairy lights seamlessly)
@@ -500,7 +501,7 @@ function addBlenderQuad(cornersBlender, canvas, opacity = 1) {
     [cx + w / 2, 0.793, cz - h / 2],
     [cx - w / 2, 0.793, cz - h / 2],
   ], cv);
-  wallQuad(-1.00, 1.62, 0.402, 0.502, makeWallPoster('#261c16', '#e09538', '1ST PLACE · AVISHKAR (SPPU)', 'MYCITY\nCIVIC TECH\nPLATFORM', 'Auto-GPS · Photo Proof\nNext.js · Node · MongoDB', 'MANISH MOTIRALE · PUNE'));
+  wallQuad(-1.00, 1.62, 0.402, 0.502, makeWallPoster('#261c16', '#e09538', '1ST PLACE · AVISHKAR (SPPU)', 'MYCITY\nCIVIC TECH\nPLATFORM', 'Auto-GPS · Photo Proof\nNext.js · Prisma · Postgres', 'MANISH AADHAR MOTIRALE'));
   wallQuad(-0.47, 1.60, 0.362, 0.510, makeWallPoster('#141926', '#6da4f2', 'AI & LLM ARCHITECTURE', 'NEXACHAT\n& API PILOT\nSTUDIOS', 'Vercel AI SDK · TypeScript\nREST · GraphQL · WebSockets', 'GITHUB.COM/MANISHMOTIRALE'));
   wallQuad(0.42, 1.70, 0.302, 0.376, makeWallPoster('#2b2118', '#e6a64c', 'CAMPUS AI LEADERSHIP', 'GEMINI AI\nAMBASSADOR', 'DYPCOE Akurdi · SPPU\n9.02 / 10 CGPA', 'SIH QUALIFIER · 30+ REPOS'));
 }
@@ -532,7 +533,7 @@ const ACT = {
   computer: { tip: COARSE ? 'Tap to power on Manish XP' : 'Power on Manish XP', run: () => enter(false) },
   boombox: { tip: () => (radio.on ? 'Turn the radio off' : 'Turn the radio on'), run: () => { if (!radio.toggle()) toast('Radio off.'); hover = null; } },
   lanyard: { tip: 'DYPCOE · SPPU (9.02 CGPA): see my résumé', run: () => enter(false, { id: 'resume' }) },
-  note0: { tip: 'Get in touch with Manish', run: () => enter(false, { id: 'contact' }) },
+  note0: { tip: 'Manish Aadhar Motirale — get in touch', run: () => enter(false, { id: 'contact' }) },
   note1: { tip: '9.02 CGPA · Zero backlogs', run: () => toast('9.02 / 10 CGPA through Sem 6 at DYPCOE Akurdi (SPPU)!') },
   camera: { tip: 'See my software & AI projects', run: () => enter(false, { id: 'projects' }) },
   cube: { tip: 'Play a game', run: () => enter(false, { id: 'games' }) },

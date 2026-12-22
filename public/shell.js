@@ -32,7 +32,7 @@ export function createShell(stage, wm) {
         <div class="msg">
           <span class="bigicon"></span>
           <div class="msgtext">
-            <p class="lead">Hi, I'm Manish — Full-Stack &amp; AI Software Engineer.<br>Want to see my résumé?</p>
+            <p class="lead">Hi, I'm Manish Aadhar Motirale — Full-Stack &amp; AI Software Engineer.<br>Want to see my résumé?</p>
             <p class="role"><b>Manish Aadhar Motirale</b> · Pune, India<br>B.E. Computer Engineering @ SPPU (9.02 CGPA) · React, Next.js, TypeScript &amp; LLMs</p>
           </div>
         </div>
@@ -83,7 +83,7 @@ export function createShell(stage, wm) {
     const alias = { cv: 'resume', 'my resume': 'resume', work: 'projects', portfolio: 'projects', 'my projects': 'projects', spotify: 'music', play: 'games',
                     email: 'contact', mail: 'contact', sign: 'guestbook', me: 'about', manish: 'about', bin: 'recycle', draw: 'paint', notes: 'notepad' };
     const id = alias[x] || x;
-    if (x === 'hire' || x === 'hire me' || x === 'hire manish') { openApp('contact'); setTimeout(() => balloon('Excellent choice', 'The form is open. Say hello to Manish.'), 500); return true; }
+    if (x === 'hire' || x === 'hire me' || x === 'hire manish') { openApp('contact'); setTimeout(() => balloon('Excellent choice', 'The form is open. Say hello to Manish Aadhar Motirale.'), 500); return true; }
     if (x === 'github') { window.open('https://github.com/manishmotirale', '_blank', 'noopener'); return true; }
     if (x === 'linkedin') { window.open('https://www.linkedin.com/in/manish-motirale', '_blank', 'noopener'); return true; }
     if (x === 'leetcode') { window.open('https://leetcode.com/u/manish_is_here', '_blank', 'noopener'); return true; }
@@ -93,7 +93,7 @@ export function createShell(stage, wm) {
     if (x === 'hello' || x === 'hi' || x === 'hey') { balloon('Hello!', 'Thanks for visiting Manish XP. The guestbook is in the Start menu.'); return true; }
     if (x === 'time' || x === 'date') { balloon('Right now', new Date().toLocaleString([], { weekday: 'long', hour: '2-digit', minute: '2-digit' }) + '. A great time to schedule an interview.'); return true; }
     if (x === 'day' || x === 'sunset' || x === 'night') { stage.setTimeOfDay(x); return true; }
-    if (x.startsWith('sudo')) { wm.showError('Access is denied.', 'Nice try. Only Manish has root privileges here.'); return true; }
+    if (x.startsWith('sudo')) { wm.showError('Access is denied.', 'Nice try. Only Manish Aadhar Motirale has root privileges here.'); return true; }
     if (x === 'logoff' || x === 'log off') { logOff(); return true; }
     if (x === 'shutdown' || x === 'exit') { turnOff(); return true; }
     wm.showError(`Manish XP cannot find '${raw.trim().slice(0, 40)}'. Make sure you typed the name correctly, and then try again.`, "Type 'help' to see what works.");
@@ -420,7 +420,7 @@ export function createShell(stage, wm) {
     const hide = () => { clearTimeout(tipT); tipEl && tipEl.remove(); tipEl = null; };
     target.addEventListener('pointerleave', hide); target.addEventListener('pointerdown', hide);
   }
-  tip(bar.querySelector('[data-t="net"]'), 'Manish Net is connected\nLocation: Pune, Maharashtra\nSignal: excellent, 0 active backlogs');
+  tip(bar.querySelector('[data-t="net"]'), 'Manish XP Net is connected\nLocation: Pune, Maharashtra\nSignal: excellent, 0 active backlogs');
   tip(volBtn, () => (S.isMuted() ? 'Volume: muted' : `Volume: ${Math.round(S.getVolume() * 100)}%`));
   tip(fxBtn, 'Visual effects: film grain and CRT scan lines');
   tip(todBtn, () => `Time of day: ${TOD_NAME[stage.getTimeOfDay()] || 'Day'}`);
@@ -434,7 +434,7 @@ export function createShell(stage, wm) {
     const el = h('div', 'kz-menu kz-start');
     el.setAttribute('role', 'menu');
     el.innerHTML = `
-      <div class="sm-head"><span class="sm-pic"><img src="/images/manish-portrait.jpg" alt="Manish Motirale" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:3px;display:block"></span><span class="sm-name">Manish Motirale</span></div>
+      <div class="sm-head"><span class="sm-pic"><img src="/images/manish-portrait.jpg" alt="Manish Aadhar Motirale" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:3px;display:block"></span><span class="sm-name">Manish Aadhar Motirale</span></div>
       <div class="sm-cols">
         <div class="sm-left"></div>
         <div class="sm-right"></div>

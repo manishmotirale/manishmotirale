@@ -4,7 +4,7 @@
 
 export const resume = {
   name: 'Manish Aadhar Motirale',
-  nickname: 'Manish',
+  nickname: 'Manish Aadhar Motirale',
   tagline: 'Full-Stack Software Engineer | AI & LLM Workflows | B.E. Computer Engineering @ SPPU (9.02 CGPA)',
   location: 'Pune, Maharashtra, India',
 

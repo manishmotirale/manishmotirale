@@ -1,4 +1,4 @@
-// Manish Explorer: period web browser showing Manish's software & AI projects behind www.manish.xp URLs,
+// Manish Explorer: period web browser showing Manish Aadhar Motirale's software & AI projects behind www.manish.xp URLs,
 // with rich Problem / Built / Result engineering breakdowns, GitHub source links, and live Vercel app embeds.
 import {
   h, setupRoot, menubar, toolbar, statusbar, addressbar, msgbox, popupMenu, iconSVG,
@@ -217,7 +217,7 @@ export default {
       const hireBtn = h('button', {
         type: 'button', class: 'xp-btn',
         onclick: () => ctx.openApp('contact', { subject: `Regarding ${p.title}` }),
-      }, 'Ask Manish about this project');
+      }, 'Ask Manish Aadhar Motirale about this project');
       actions.append(hireBtn);
       heroText.append(actions);
       hero.append(thumbWrap, heroText);
@@ -348,7 +348,7 @@ export default {
           h('li', {}, 'Click the ', link('Home', () => nav({ kind: 'home' }), HOME_URL), ' button to see every project.'),
           h('li', {}, 'Check the address for typing mistakes. Project pages look like ', h('code', { text: 'www.manish.xp/projects/mycity' }), '.'),
           h('li', {}, 'Click the ', link('Back', () => go(-1), 'Go back'), ' button to try another link.'),
-          h('li', {}, 'Looking for Manish directly? Open ', link('Contact Me', () => ctx.openApp('contact'), 'Open Mail'), '.')),
+          h('li', {}, 'Looking for Manish Aadhar Motirale directly? Open ', link('Contact Me', () => ctx.openApp('contact'), 'Open Mail'), '.')),
         h('p', { class: 'br-err-small', text: 'Cannot find server · Manish Explorer' }));
       return page;
     }

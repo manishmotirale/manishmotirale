@@ -36,7 +36,7 @@ export default {
     let mine = readMine();  // this visitor's own entries that the server does not show (yet)
     let loadError = false;
     let sending = false;
-    let nick = 'Manish';
+    let nick = 'Manish Aadhar Motirale';
 
     // ---- the book
     const lead = h('p', { class: 'gb-lead' });
@@ -189,7 +189,7 @@ export default {
     ctx.site.then((site) => {
       if (!alive) return;
       const s = (site && site.settings) || {};
-      nick = s.nickname || (s.displayName || '').split(' ')[0] || nick;
+      nick = s.displayName || s.nickname || nick;
       render();
     }).catch(() => {});
     render();

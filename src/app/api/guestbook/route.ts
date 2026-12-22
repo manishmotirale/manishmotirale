@@ -24,7 +24,7 @@ const LINK_RE = /https?:\/\/|www\./i;
 const SEED_ENTRIES: GuestbookEntry[] = [
   {
     id: "mmwelcome01",
-    name: "Manish Motirale",
+    name: "Manish Aadhar Motirale",
     from: "Pune, India",
     msg: "Welcome to Manish XP! Explore the 3D room, check out MyCity & NexaChat, play Mines or Pinball, and leave a note here.",
     ts: Date.UTC(2026, 4, 15, 10, 30, 0),
