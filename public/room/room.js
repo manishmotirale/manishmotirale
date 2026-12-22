@@ -9,7 +9,6 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { createRadio } from './radio.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
@@ -527,11 +526,9 @@ const ART = [
   { hot: 'drawing4', src: 'card-krypton.svg', t: 'Krypton & Rivet — AI Agent & Browser IDE', d: 'Approval-first Bun + TypeScript agent (CLI/WhatsApp/Telegram) & browser-first code workspace' },
   { hot: 'mags', src: 'card-internship.svg', t: 'The Developers Arena Internship & video_hub', d: 'Web Development Internship in Pune & Next.js 15 + ImageKit + MongoDB video sharing platform' },
 ];
-// the radio plays in the room (it does not send you to the computer): clips of my playlist, out of the left speaker
-const radio = createRadio({ say: (m) => toast(m) });
 const ACT = {
   computer: { tip: COARSE ? 'Tap to power on Manish XP' : 'Power on Manish XP', run: () => enter(false) },
-  boombox: { tip: () => (radio.on ? 'Turn the radio off' : 'Turn the radio on'), run: () => { if (!radio.toggle()) toast('Radio off.'); hover = null; } },
+  boombox: { tip: 'Open My Music on the computer', run: () => enter(false, { id: 'music' }) },
   lanyard: { tip: 'DYPCOE · SPPU (9.02 CGPA): see my résumé', run: () => enter(false, { id: 'resume' }) },
   note0: { tip: 'Manish Aadhar Motirale — get in touch', run: () => enter(false, { id: 'contact' }) },
   note1: { tip: '9.02 CGPA · Zero backlogs', run: () => toast('9.02 / 10 CGPA through Sem 6 at DYPCOE Akurdi (SPPU)!') },
@@ -553,7 +550,7 @@ Object.assign(ACT, {
   robot: { tip: 'AI Bot', run: () => { beep(); toast('BEEP. TypeScript & Next.js compiled. Zero errors.'); } },
   alarm: { tip: 'What time is it?', run: () => toast(`It is ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} IST. Great moment to schedule an interview!`) },
   mug: { tip: 'Chai mug', run: () => toast('Empty cutting-chai mug. A Next.js deployment must be live.') },
-  headphones: { tip: 'Put the headphones on', run: () => enter(false, { id: 'music', args: { shuffle: true } }) },
+  headphones: { tip: 'Open My Music on the computer', run: () => enter(false, { id: 'music' }) },
   plant: { tip: 'Plant', run: () => toast('Still thriving through late-night Pune hackathon sprints.') },
   succulent: { tip: 'Succulent', run: () => toast('Low latency. High throughput.') },
   switch: { tip: 'Light switch', run: () => party('Hackathon win mode! Eight seconds of fairy-light celebration.') },
@@ -750,7 +747,6 @@ addEventListener('message', (e) => {
   if (e.data.kz === 'ready') { siteReady = true; reveal(); }
   else if (e.data.kz === 'app' && typeof e.data.id === 'string') {
     seen(e.data.id.slice(0, 60));
-    if (e.data.id === 'music' || e.data.id === 'media') radio.stop();      // the computer is about to play something itself
   }
 });
 function enter(fast, target) {
@@ -760,7 +756,7 @@ function enter(fast, target) {
   if (zoomed) { ensureIframe(target); return; }
   closeLane(); closeArt(); setHover(null);
   if (bootT < 0) { bootT = 0; power = 0.001; }
-  hint.classList.remove('on'); lampTarget = 1; radio.duck(0.35);
+  hint.classList.remove('on'); lampTarget = 1;
   const p = parkPose();
   // size the glass area first (as it will be once parked), so the site inside loads at its real desktop size
   const sp = camera.position.clone(), sq = camera.quaternion.clone(), su = camera.up.clone(), sf = camera.fov;
@@ -774,7 +770,7 @@ function enter(fast, target) {
 }
 function leave() {
   if (zoom || !zoomed) return;
-  zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0; radio.duck(1);
+  zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0;
   const f = ZF ? null : startFilm('out', 1.3);
   zoom = { t0: performance.now(), dur: 1500, from: camera.position.clone(), fromLook: screenCenter.clone(), to: camPos0.clone(), toLook: lookTarget.clone(), upFrom: UP, upTo: camUp.clone(), fovFrom: camera.fov, fovTo: roomFov(), dir: 'out', film: f };
   kick();
@@ -824,8 +820,7 @@ addEventListener('resize', () => {
 loadTex('/room/projB.jpg').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
 setTimeout(loadOff, 4000);
 setTimeout(loadFilm, 1200);
-setTimeout(() => radio.warm(), 6000);      // fetch the station list ahead of the first click on the radio
-window.__kzRoom = { get radio() { return radio.state; }, get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
+window.__kzRoom = { get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
 
 // ---------------------------------------------------------------- who came by (no cookies, no IP kept): shown on the admin page
 const sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);

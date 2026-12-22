@@ -80,7 +80,7 @@ export function createShell(stage, wm) {
   function runCommand(raw) {
     const x = String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
     if (!x) return false;
-    const alias = { cv: 'resume', 'my resume': 'resume', work: 'projects', portfolio: 'projects', 'my projects': 'projects', spotify: 'music', play: 'games',
+    const alias = { cv: 'resume', 'my resume': 'resume', work: 'projects', portfolio: 'projects', 'my projects': 'projects', youtube: 'music', yt: 'music', playlist: 'music', play: 'games',
                     email: 'contact', mail: 'contact', sign: 'guestbook', me: 'about', manish: 'about', bin: 'recycle', draw: 'paint', notes: 'notepad' };
     const id = alias[x] || x;
     if (x === 'hire' || x === 'hire me' || x === 'hire manish') { openApp('contact'); setTimeout(() => balloon('Excellent choice', 'The form is open. Say hello to Manish Aadhar Motirale.'), 500); return true; }
