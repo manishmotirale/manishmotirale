@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
+import { PROFILE } from "@content/profile";
 
-export const alt =
-  "Manish Aadhar Motirale — Interactive 3D Full-Stack Developer Portfolio";
+export const alt = `${PROFILE.fullName} — ${PROFILE.workshopTitle}`;
 export const size = {
   width: 1200,
   height: 630,
@@ -18,12 +18,13 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#050505",
+          backgroundColor: "#13325c",
           backgroundImage:
-            "radial-gradient(circle at 18% 22%, rgba(220, 38, 38, 0.28), transparent 48%), radial-gradient(circle at 86% 80%, rgba(127, 29, 29, 0.35), transparent 52%)",
-          padding: "58px 68px",
-          color: "#f5f0e6",
-          border: "2px solid rgba(239, 68, 68, 0.35)",
+            "linear-gradient(to right, rgba(232, 238, 242, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(232, 238, 242, 0.1) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          padding: "52px 62px",
+          color: "#E8EEF2",
+          border: "4px solid #E8EEF2",
           fontFamily: "sans-serif",
         }}
       >
@@ -32,6 +33,8 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            borderBottom: "2px solid rgba(232, 238, 242, 0.35)",
+            paddingBottom: "20px",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
@@ -39,15 +42,14 @@ export default function OpenGraphImage() {
               style={{
                 width: "56px",
                 height: "56px",
-                borderRadius: "14px",
-                background: "linear-gradient(135deg, #dc2626, #7f1d1d)",
-                border: "2px solid #ef4444",
+                backgroundColor: "#1B2633",
+                border: "2px solid #3CC8B4",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: "30px",
                 fontWeight: 800,
-                color: "#ffffff",
+                color: "#FFB547",
               }}
             >
               M
@@ -55,67 +57,68 @@ export default function OpenGraphImage() {
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span
                 style={{
-                  fontSize: "15px",
-                  letterSpacing: "0.24em",
-                  color: "#ef4444",
+                  fontSize: "16px",
+                  letterSpacing: "0.2em",
+                  color: "#3CC8B4",
                   textTransform: "uppercase",
                   fontWeight: 700,
                 }}
               >
-                THE ARCHITECT&apos;S COMMAND CENTER
+                {`${PROFILE.osName} // 3D ROOM & INTERACTIVE DESKTOP`}
               </span>
-              <span style={{ fontSize: "18px", color: "#a3a3a3" }}>
-                3D Interactive Portfolio · Recruiter Quick View
+              <span style={{ fontSize: "18px", color: "#E8EEF2" }}>
+                3D CRT Bedroom &amp; Interactive XP-Style Portfolio
               </span>
             </div>
           </div>
 
           <div
             style={{
+              display: "flex",
               padding: "10px 20px",
-              borderRadius: "999px",
-              backgroundColor: "rgba(220, 38, 38, 0.16)",
-              border: "1px solid rgba(239, 68, 68, 0.5)",
-              color: "#fca5a5",
+              backgroundColor: "#1B2633",
+              border: "2px solid #FFB547",
+              color: "#FFB547",
               fontSize: "18px",
-              fontWeight: 600,
+              fontWeight: 700,
             }}
           >
-            Pune, Maharashtra · Open to Roles
+            {`${PROFILE.drawingNumber} · PUNE`}
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div
             style={{
-              fontSize: "68px",
+              fontSize: "66px",
               fontWeight: 800,
-              letterSpacing: "-0.03em",
-              lineHeight: 1.05,
-              color: "#f5f0e6",
+              letterSpacing: "-0.02em",
+              lineHeight: 1.06,
+              color: "#E8EEF2",
             }}
           >
-            MANISH AADHAR MOTIRALE
+            {PROFILE.fullName.toUpperCase()}
           </div>
           <div
             style={{
+              display: "flex",
               fontSize: "28px",
-              fontWeight: 600,
-              color: "#ef4444",
+              fontWeight: 700,
+              color: "#FFB547",
             }}
           >
-            Full-Stack Developer | B.E. Computer Engineering @ SPPU (9.02 CGPA)
+            {`${PROFILE.targetRole} · B.E. Comp. Eng @ SPPU (${PROFILE.cgpa} CGPA)`}
           </div>
           <div
             style={{
-              fontSize: "22px",
-              color: "#d4d4d8",
-              maxWidth: "960px",
+              fontSize: "21px",
+              color: "#d4e3f0",
+              maxWidth: "980px",
               lineHeight: 1.4,
             }}
           >
-            Avishkar (SPPU) Winner · Web Dev Intern @ The Developers Arena ·
-            Google Gemini Student Ambassador · Next.js, TypeScript, React, C++
+            1st Place Avishkar (SPPU) · Web Dev Intern @ The Developers Arena ·
+            Google Gemini Student Ambassador · Next.js, TypeScript, LLMs, C++
           </div>
         </div>
 
@@ -124,14 +127,15 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(245, 240, 230, 0.14)",
-            paddingTop: "22px",
+            borderTop: "2px solid rgba(232, 238, 242, 0.35)",
+            paddingTop: "20px",
             fontSize: "19px",
-            color: "#a3a3a3",
+            color: "#3CC8B4",
+            fontWeight: 600,
           }}
         >
-          <span>MyCity · NexaChat · AlgoArena · Gen-V</span>
-          <span style={{ color: "#f5f0e6" }}>github.com/manishmotirale</span>
+          <span>MyCity · NexaChat · API Pilot · Gen-V · AlgoArena</span>
+          <span style={{ color: "#E8EEF2" }}>github.com/manishmotirale</span>
         </div>
       </div>
     ),

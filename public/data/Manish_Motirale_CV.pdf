@@ -1,0 +1,165 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 8565 >>
+stream
+BT /F2 19 Tf 0.04 0.04 0.05 rg 172 754 Td (MANISH AADHAR MOTIRALE) Tj ET
+0.3 0.3 0.3 RG 0.7 w 42 744 m 570 744 l S
+BT /F1 8.9 Tf 0.18 0.18 0.2 rg 66 732 Td (Pune, Maharashtra  |  manishmotirale@gmail.com  |  linkedin.com/in/manish-motirale  |  github.com/manishmotirale) Tj ET
+BT /F2 10 Tf 0.05 0.05 0.06 rg 42 714 Td (SUMMARY) Tj ET
+0.25 0.25 0.25 RG 0.75 w 42 710.5 m 570 710.5 l S
+BT /F1 9 Tf 0.06 0.06 0.07 rg 42 699 Td (Full-stack software engineer based in Pune, Maharashtra, with hands-on experience designing, building, and) Tj ET
+BT /F1 9 Tf 0.06 0.06 0.07 rg 42 687.4 Td (deploying scalable web applications using React.js, Next.js, Node.js, TypeScript, SQL, and MongoDB.) Tj ET
+BT /F1 9 Tf 0.06 0.06 0.07 rg 42 675.8 Td (Possesses strong practical knowledge of Large Language Models \(LLMs\), how AI systems operate, and the) Tj ET
+BT /F1 9 Tf 0.06 0.06 0.07 rg 42 664.1999999999999 Td (broader AI ecosystem, alongside solid fundamentals in C/C++, Data Structures & Algorithms, Object-Oriented) Tj ET
+BT /F1 9 Tf 0.06 0.06 0.07 rg 42 652.5999999999999 Td (Programming, and System Design.) Tj ET
+BT /F2 10 Tf 0.05 0.05 0.06 rg 42 630.9999999999999 Td (EDUCATION) Tj ET
+0.25 0.25 0.25 RG 0.75 w 42 627.4999999999999 m 570 627.4999999999999 l S
+BT /F2 9.3 Tf 0.06 0.06 0.07 rg 42 615.9999999999999 Td (D. Y. Patil College of Engineering, Akurdi \(SPPU\), Pune) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 506 615.9999999999999 Td (2023 - 2027) Tj ET
+BT /F1 9 Tf 0.06 0.06 0.07 rg 42 604.4999999999999 Td (B.E., Computer Engineering) Tj ET
+BT /F1 9 Tf 0.06 0.06 0.07 rg 494 604.4999999999999 Td (CGPA: 9.02 / 10) Tj ET
+BT /F2 9.1 Tf 0.06 0.06 0.07 rg 42 591.4999999999999 Td (Maharashtra State Board - HSC \(Class XII\)) Tj ET
+BT /F1 9 Tf 0.06 0.06 0.07 rg 496 591.4999999999999 Td (2023 | 73.33%) Tj ET
+BT /F2 9.1 Tf 0.06 0.06 0.07 rg 42 579.4999999999999 Td (Maharashtra State Board - SSC \(Class X\)) Tj ET
+BT /F1 9 Tf 0.06 0.06 0.07 rg 496 579.4999999999999 Td (2021 | 89.40%) Tj ET
+BT /F2 10 Tf 0.05 0.05 0.06 rg 42 563.4999999999999 Td (TECHNICAL SKILLS) Tj ET
+0.25 0.25 0.25 RG 0.75 w 42 559.9999999999999 m 570 559.9999999999999 l S
+BT /F2 8.9 Tf 0.06 0.06 0.07 rg 42 548.4999999999999 Td (Programming Languages: C++, C \(fundamentals\), JavaScript \(ES6+\), TypeScript) Tj ET
+BT /F2 8.9 Tf 0.06 0.06 0.07 rg 42 537.0999999999999 Td (Core Computer Science: Data Structures & Algorithms, Object-Oriented Programming \(OOP\), System Design) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 42 525.6999999999999 Td (Fundamentals) Tj ET
+BT /F2 8.9 Tf 0.06 0.06 0.07 rg 42 514.3 Td (Frontend Development: React.js, Next.js, HTML5, CSS3, Tailwind CSS, Shadcn/ui, Framer Motion) Tj ET
+BT /F2 8.9 Tf 0.06 0.06 0.07 rg 42 502.9 Td (Backend & Databases: Node.js, Bun, Express.js, RESTful APIs, WebSockets, SQL, MongoDB, PostgreSQL,) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 42 491.5 Td (Prisma, Drizzle ORM, Supabase, Convex) Tj ET
+BT /F2 8.9 Tf 0.06 0.06 0.07 rg 42 480.1 Td (AI & LLM Ecosystem: Large Language Models \(LLMs\), AI Workflows, Vercel AI SDK, Multi-Provider LLM) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 42 468.70000000000005 Td (Integration, Streaming Responses, Prompt Engineering) Tj ET
+BT /F2 8.9 Tf 0.06 0.06 0.07 rg 42 457.30000000000007 Td (Tools & Cloud Platforms: Git, GitHub, Google Cloud DevOps \(Learning Path\), NextAuth, Better Auth, Clerk,) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 42 445.9000000000001 Td (Razorpay Integration, Postman, VS Code) Tj ET
+BT /F2 10 Tf 0.05 0.05 0.06 rg 42 424.5000000000001 Td (WORK EXPERIENCE) Tj ET
+0.25 0.25 0.25 RG 0.75 w 42 421.0000000000001 m 570 421.0000000000001 l S
+BT /F2 9.3 Tf 0.06 0.06 0.07 rg 42 409.5000000000001 Td (The Developers Arena, Pune, Maharashtra: Web Development Intern) Tj ET
+BT /F1 9 Tf 0.06 0.06 0.07 rg 472 409.5000000000001 Td (Jan 2026 - Mar 2026) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 397.5000000000001 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 397.5000000000001 Td (Developed full-stack web applications and responsive frontend interfaces using React.js, HTML5,) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 386.10000000000014 Td (CSS3, and JavaScript.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 374.70000000000016 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 374.70000000000016 Td (Implemented client-side routing and modular state management to build end-to-end product catalog and) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 363.3000000000002 Td (shopping cart workflows.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 351.9000000000002 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 351.9000000000002 Td (Integrated backend RESTful APIs and structured data flows to support dynamic user interactions) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 340.5000000000002 Td (across web modules.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 329.10000000000025 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 329.10000000000025 Td (Collaborated with a cross-functional engineering team using Git and GitHub workflows to deliver) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 317.7000000000003 Td (features on schedule.) Tj ET
+BT /F2 10 Tf 0.05 0.05 0.06 rg 42 296.3000000000003 Td (PROJECTS) Tj ET
+0.25 0.25 0.25 RG 0.75 w 42 292.8000000000003 m 570 292.8000000000003 l S
+BT /F2 9.1 Tf 0.06 0.06 0.07 rg 42 281.3000000000003 Td (MyCity - Crowdsourced Civic Issue Reporting Platform \(GitHub\) | Next.js, Node.js, MongoDB, NextAuth) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 269.8000000000003 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 269.8000000000003 Td (Built a Next.js full-stack civic-tech platform supporting photo/video uploads, category tagging, and) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 258.4000000000003 Td (auto-detected GPS location mapping.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 247.0000000000003 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 247.0000000000003 Td (Implemented community upvoting with automated priority escalation to municipal authorities and) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 235.6000000000003 Td (real-time issue status tracking.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 224.2000000000003 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 224.2000000000003 Td (Engineered proof-of-work photo verification prior to issue closure alongside gamified contributor) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 212.8000000000003 Td (badges \(Civic Watchdog, Impact Hero\).) Tj ET
+BT /F2 9.1 Tf 0.06 0.06 0.07 rg 42 198.4000000000003 Td (NexaChat - Real-Time Multi-Model AI Chat Application \(GitHub\) | Next.js, TypeScript, Vercel AI SDK, MongoDB) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 186.9000000000003 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 186.9000000000003 Td (Engineered a real-time conversational AI interface using Next.js, TypeScript, and the Vercel AI SDK) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 175.50000000000028 Td (for token-by-token streaming responses.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 164.10000000000028 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 164.10000000000028 Td (Integrated multi-provider LLM routing, enabling seamless model switching and persistent) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 152.70000000000027 Td (MongoDB-backed conversation history.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 141.30000000000027 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 141.30000000000027 Td (Implemented graceful error handling and connection recovery mechanisms to maintain stability during) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 129.90000000000026 Td (delayed API responses.) Tj ET
+BT /F2 9.1 Tf 0.06 0.06 0.07 rg 42 115.50000000000026 Td (AlgoArena - Online Coding Practice & Automated Judge Platform | React.js, Next.js, Node.js, Monaco Editor) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 104.00000000000026 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 104.00000000000026 Td (Developed a full-stack coding practice platform featuring categorized Data Structures & Algorithms) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 92.60000000000025 Td (problem sets and difficulty filters.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 81.20000000000024 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 81.20000000000024 Td (Embedded an in-browser Monaco code editor with syntax highlighting and multi-language support for) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 69.80000000000024 Td (C++, C, JavaScript, and TypeScript.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 58.40000000000024 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 58.40000000000024 Td (Built an automated execution judge with input/output validation logic to handle boundary conditions,) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4259 >>
+stream
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 754 Td (timeouts, and runtime errors.) Tj ET
+BT /F2 9.1 Tf 0.06 0.06 0.07 rg 42 739.6 Td (Gen-V - AI-Powered UI Code Generation Tool \(GitHub\) | React.js, Next.js, Tailwind CSS, LLM APIs) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 728.1 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 728.1 Td (Built an AI-driven code generation workflow that translates natural-language UI descriptions into) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 716.7 Td (clean React and Next.js components.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 705.3000000000001 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 705.3000000000001 Td (Implemented an interactive live preview sandbox allowing users to inspect rendered layouts alongside) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 693.9000000000001 Td (generated source code in real time.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 682.5000000000001 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 682.5000000000001 Td (Structured LLM system prompts and syntax verification safeguards to enforce responsive Tailwind CSS) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 671.1000000000001 Td (styling and clean browser rendering.) Tj ET
+BT /F2 10 Tf 0.05 0.05 0.06 rg 42 649.7000000000002 Td (POSITIONS OF RESPONSIBILITY) Tj ET
+0.25 0.25 0.25 RG 0.75 w 42 646.2000000000002 m 570 646.2000000000002 l S
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 634.7000000000002 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 634.7000000000002 Td (Google Gemini Student Ambassador \(May 2026 - Present\) - Organized campus AI workshops, product) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 623.3000000000002 Td (trials, and technical sessions on generative AI workflows.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 611.9000000000002 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 611.9000000000002 Td (Internshala Student Partner \(Feb 2026 - Apr 2026\) - Led campus outreach and guided peers on) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 600.5000000000002 Td (technical skill-building and internship opportunities.) Tj ET
+BT /F2 10 Tf 0.05 0.05 0.06 rg 42 579.1000000000003 Td (ACHIEVEMENTS) Tj ET
+0.25 0.25 0.25 RG 0.75 w 42 575.6000000000003 m 570 575.6000000000003 l S
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 564.1000000000003 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 564.1000000000003 Td (Winner - Avishkar Competition \(SPPU\): Secured 1st place for building MyCity, a crowdsourced civic) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 552.7000000000003 Td (issue reporting and tracking platform.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 541.3000000000003 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 541.3000000000003 Td (College-Level Qualifier - Smart India Hackathon \(SIH\): Qualified with Res-Q, a real-time disaster) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 529.9000000000003 Td (alert and emergency response platform.) Tj ET
+BT /F2 10 Tf 0.05 0.05 0.06 rg 42 508.50000000000034 Td (CERTIFICATIONS) Tj ET
+0.25 0.25 0.25 RG 0.75 w 42 505.00000000000034 m 570 505.00000000000034 l S
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 493.50000000000034 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 493.50000000000034 Td (Complete React and Next.js - AI-Powered Projects - Udemy \(Aug 2026\)) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 482.10000000000036 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 482.10000000000036 Td (Professional Cloud DevOps Engineer - Learning Path - Google Cloud Skills Boost \(In Progress\)) Tj ET
+BT /F2 10 Tf 0.05 0.05 0.06 rg 42 460.7000000000004 Td (LANGUAGES & WORK PREFERENCES) Tj ET
+0.25 0.25 0.25 RG 0.75 w 42 457.2000000000004 m 570 457.2000000000004 l S
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 445.7000000000004 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 445.7000000000004 Td (Languages & Communication: Fluent in English, Hindi, and Marathi; experienced in technical) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 434.3000000000004 Td (documentation and cross-functional team collaboration.) Tj ET
+BT /F2 9 Tf 0.06 0.06 0.07 rg 47 422.90000000000043 Td (*) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 422.90000000000043 Td (Availability & Location: Open to half-time internships and full-time software engineering roles) Tj ET
+BT /F1 8.9 Tf 0.06 0.06 0.07 rg 57 411.50000000000045 Td (across Pune, Maharashtra, and pan-India.) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000009073 00000 n 
+0000009209 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+13520
+%%EOF

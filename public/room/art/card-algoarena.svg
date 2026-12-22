@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="640" fill="url(#bg)"/>
+  <rect x="28" y="28" width="664" height="584" rx="14" fill="rgba(10,15,28,0.45)" stroke="#fbbf24" stroke-width="3"/>
+  <rect x="64" y="72" width="188" height="34" rx="5" fill="#fbbf24"/>
+  <text x="80" y="95" fill="#111827" font-family="Tahoma, sans-serif" font-size="15" font-weight="bold">CORE CS &amp; DSA</text>
+  <text x="64" y="180" fill="#ffffff" font-family="Tahoma, Verdana, sans-serif" font-size="48" font-weight="bold">AlgoArena</text>
+  <text x="64" y="226" fill="#fbbf24" font-family="Tahoma, Verdana, sans-serif" font-size="23">Online Coding Practice &amp; Automated Judge</text>
+  <line x1="64" y1="274" x2="656" y2="274" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+  <text x="68" y="350" fill="#f1f5f9" font-family="Tahoma, Verdana, sans-serif" font-size="20">• Embedded VS Code-grade Monaco Editor</text>
+  <text x="68" y="394" fill="#f1f5f9" font-family="Tahoma, Verdana, sans-serif" font-size="20">• C++, C, JavaScript &amp; TypeScript execution</text>
+  <text x="68" y="438" fill="#f1f5f9" font-family="Tahoma, Verdana, sans-serif" font-size="20">• Edge-case, runtime &amp; timeout verdict engine</text>
+  <text x="64" y="576" fill="rgba(255,255,255,0.78)" font-family="Consolas, monospace" font-size="17">MANISH AADHAR MOTIRALE · PUNE · MANISH XP</text>
+</svg>
