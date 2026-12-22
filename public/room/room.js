@@ -563,7 +563,15 @@ const ART = [
 ];
 // the radio plays directly in the room (it does NOT push into the CRT desktop):
 // YouTube Music playlist powered by unauthenticated ytmusic-api + official YouTube IFrame Player API
-const radio = createRadio({ sitePromise: siteP, say: (m) => toast(m) });
+const radio = createRadio({
+  sitePromise: siteP,
+  say: (m) => toast(m),
+  onStart: () => {
+    if (iframe && iframe.contentWindow) {
+      try { iframe.contentWindow.postMessage({ kz: 'pause-music' }, location.origin); } catch (_) {}
+    }
+  },
+});
 const ACT = {
   computer: { tip: COARSE ? 'Tap to power on Manish XP' : 'Power on Manish XP', run: () => enter(false) },
   boombox: { tip: () => (radio.on ? 'Turn the radio off' : 'Turn the radio on'), run: () => { radio.toggle(); hover = null; } },

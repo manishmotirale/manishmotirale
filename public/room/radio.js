@@ -80,7 +80,7 @@ function el(tag, attrs = {}, ...kids) {
   return n;
 }
 
-export function createRadio({ sitePromise, say = () => {}, onState = () => {} } = {}) {
+export function createRadio({ sitePromise, say = () => {}, onState = () => {}, onStart = () => {} } = {}) {
   let playlistId = DEFAULT_PLAYLIST_ID;
   let playlistUrl = DEFAULT_PLAYLIST_URL;
   let playlistTitle = '2026 Recap';
@@ -443,6 +443,7 @@ export function createRadio({ sitePromise, say = () => {}, onState = () => {} } 
     userStarted = true;
     consecutiveSkips = 0;
     const myGen = ++gen;
+    onStart();
     syncUI();
     statusEl.textContent = 'Starting radio…';
 

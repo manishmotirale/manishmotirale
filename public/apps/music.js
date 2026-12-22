@@ -696,7 +696,16 @@ export default {
     }
 
     const onParentMsg = (e) => {
-      if (e.origin !== location.origin || !e.data || e.data.kz !== 'radio-state') return;
+      if (e.origin !== location.origin || !e.data) return;
+      if (e.data.kz === 'pause-music') {
+        if (player && playerReady) {
+          try { player.pauseVideo(); } catch (_) {}
+        }
+        isPlaying = false;
+        syncButtons();
+        return;
+      }
+      if (e.data.kz !== 'radio-state') return;
       if (e.data.state && typeof e.data.state === 'object') {
         handoffState = e.data.state;
         try {
